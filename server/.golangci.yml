@@ -21,143 +21,137 @@ linters:
         domain-stdlib-only:
           list-mode: strict
           files:
-            - "**/internal/domain/**"
+            - "**/internal/core/domain/**"
           allow:
             - $gostd
-        text-utilities-stdlib-only:
+        stdlib-only:
           list-mode: strict
           files:
-            - "**/internal/textpos/**"
-            - "**/internal/jsonpos/**"
+            - "**/internal/core/config/**"
+            - "**/internal/shared/textpos/**"
+            - "**/internal/shared/jsonpos/**"
+            - "**/internal/shared/clock/**"
           allow:
             - $gostd
-        config-stdlib-only:
+        analysis-and-document:
           list-mode: strict
           files:
-            - "**/internal/config/**"
+            - "**/internal/core/analysis/**"
+            - "**/internal/core/document/**"
           allow:
             - $gostd
-        analysis-document-domain-only:
+            - github.com/Seregams/zed-dependency-guard/server/internal/core/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/shared/clock
+        cache:
           list-mode: strict
           files:
-            - "**/internal/analysis/**"
-            - "**/internal/document/**"
-          allow:
-            - $gostd
-            - github.com/Seregams/zed-dependency-guard/server/internal/domain
-        cache-stdlib-singleflight-and-domain-only:
-          list-mode: strict
-          files:
-            - "**/internal/cache/**"
+            - "**/internal/shared/cache/**"
           allow:
             - $gostd
             - golang.org/x/sync/singleflight
-            - github.com/Seregams/zed-dependency-guard/server/internal/domain
-        httpclient-stdlib-and-domain-only:
+            - github.com/Seregams/zed-dependency-guard/server/internal/core/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/shared/clock
+        httpclient:
           list-mode: strict
           files:
-            - "**/internal/httpclient/**"
+            - "**/internal/shared/httpclient/**"
           allow:
             - $gostd
-            - github.com/Seregams/zed-dependency-guard/server/internal/domain
-        versioning-domain-and-semver-only:
+            - github.com/Seregams/zed-dependency-guard/server/internal/core/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/shared/clock
+        semver:
           list-mode: strict
           files:
-            - "**/internal/versioning/**"
+            - "**/internal/shared/semver/**"
           allow:
             - $gostd
-            - github.com/Seregams/zed-dependency-guard/server/internal/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/core/domain
             - deps.dev/util/semver
-        lockfile-domain-cache-and-scalibr-only:
+        lockfile:
           list-mode: strict
           files:
-            - "**/internal/lockfile/**"
+            - "**/internal/shared/lockfile/**"
           allow:
             - $gostd
-            - github.com/Seregams/zed-dependency-guard/server/internal/domain
-            - github.com/Seregams/zed-dependency-guard/server/internal/cache
+            - github.com/Seregams/zed-dependency-guard/server/internal/core/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/shared/cache
+        vulndb:
+          list-mode: strict
+          files:
+            - "**/internal/shared/vulndb/**"
+          allow:
+            - $gostd
+            - github.com/Seregams/zed-dependency-guard/server/internal/core/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/shared/cache
+            - github.com/Seregams/zed-dependency-guard/server/internal/shared/httpclient
+        languages:
+          list-mode: strict
+          files:
+            - "**/internal/languages/**"
+          allow:
+            - $gostd
+            - github.com/Seregams/zed-dependency-guard/server/internal/core/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/shared
+            - github.com/Seregams/zed-dependency-guard/server/internal/languages
             - github.com/google/osv-scalibr
-        osv-domain-cache-httpclient-only:
-          list-mode: strict
+        core-without-languages:
           files:
-            - "**/internal/security/osv/**"
-          allow:
-            - $gostd
-            - github.com/Seregams/zed-dependency-guard/server/internal/domain
-            - github.com/Seregams/zed-dependency-guard/server/internal/cache
-            - github.com/Seregams/zed-dependency-guard/server/internal/httpclient
-        ghsa-domain-cache-httpclient-only:
-          list-mode: strict
-          files:
-            - "**/internal/security/ghsa/**"
-          allow:
-            - $gostd
-            - github.com/Seregams/zed-dependency-guard/server/internal/domain
-            - github.com/Seregams/zed-dependency-guard/server/internal/cache
-            - github.com/Seregams/zed-dependency-guard/server/internal/httpclient
-        core-without-ecosystems:
-          files:
-            - "**/internal/domain/**"
-            - "**/internal/analysis/**"
-            - "**/internal/document/**"
-            - "**/internal/lsp/**"
+            - "**/internal/core/**"
           deny:
-            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/ecosystem
-              desc: ядро работает с экосистемами только через порты из internal/domain
-        ecosystems-allowed:
-          list-mode: strict
+            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/languages
+              desc: ядро работает с языками только через порты из core/domain
+        shared-without-core-logic-and-languages:
           files:
-            - "**/internal/ecosystem/**"
-          allow:
-            - $gostd
-            - github.com/Seregams/zed-dependency-guard/server/internal/domain
-            - github.com/Seregams/zed-dependency-guard/server/internal/jsonpos
-            - github.com/Seregams/zed-dependency-guard/server/internal/versioning
-            - github.com/Seregams/zed-dependency-guard/server/internal/lockfile
-            - github.com/Seregams/zed-dependency-guard/server/internal/cache
-            - github.com/Seregams/zed-dependency-guard/server/internal/httpclient
-        npm-isolated:
-          files:
-            - "**/internal/ecosystem/npm/**"
+            - "**/internal/shared/**"
           deny:
-            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/ecosystem/composer
-              desc: экосистемы не зависят друг от друга
-        composer-isolated:
+            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/core/analysis
+              desc: общие модули не зависят от ядра, кроме core/domain
+            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/core/lsp
+              desc: общие модули не зависят от ядра, кроме core/domain
+            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/languages
+              desc: общие модули не знают о языках
+        javascript-isolated:
           files:
-            - "**/internal/ecosystem/composer/**"
+            - "**/internal/languages/javascript/**"
           deny:
-            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/ecosystem/npm
-              desc: экосистемы не зависят друг от друга
-        scalibr-behind-adapter:
+            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/languages/php
+              desc: языки не зависят друг от друга
+        php-isolated:
           files:
-            - $all
-            - "!**/internal/lockfile/**"
+            - "**/internal/languages/php/**"
+          deny:
+            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/languages/javascript
+              desc: языки не зависят друг от друга
+        scalibr-behind-languages:
+          files:
+            - "$all"
+            - "!**/internal/languages/**"
           deny:
             - pkg: github.com/google/osv-scalibr
-              desc: osv-scalibr используется только в internal/lockfile
+              desc: osv-scalibr используется только в languages/* для разбора lock-файлов
         semver-behind-adapter:
           files:
-            - $all
-            - "!**/internal/versioning/**"
+            - "$all"
+            - "!**/internal/shared/semver/**"
           deny:
             - pkg: deps.dev
-              desc: deps.dev используется только в internal/versioning
+              desc: deps.dev используется только в internal/shared/semver
         lsp-library-behind-adapter:
           files:
-            - $all
-            - "!**/internal/lsp/**"
+            - "$all"
+            - "!**/internal/core/lsp/**"
           deny:
             - pkg: typefox.dev/lsp
-              desc: LSP-библиотека используется только в internal/lsp
+              desc: LSP-библиотека используется только в internal/core/lsp
             - pkg: golang.org/x/exp/jsonrpc2
-              desc: LSP-библиотека используется только в internal/lsp
+              desc: LSP-библиотека используется только в internal/core/lsp
         osv-behind-adapter:
           files:
-            - $all
-            - "!**/internal/security/osv/**"
+            - "$all"
+            - "!**/internal/shared/vulndb/osv/**"
           deny:
             - pkg: osv.dev
-              desc: osv.dev используется только в internal/security/osv
+              desc: osv.dev используется только в internal/shared/vulndb/osv
     forbidigo:
       forbid:
         - pattern: ^fmt\.Print.*$

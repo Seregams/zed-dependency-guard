@@ -1,0 +1,247 @@
+package lsp_test
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log/slog"
+	"net"
+	"path/filepath"
+	"testing"
+	"time"
+
+	"github.com/Seregams/zed-dependency-guard/server/internal/core/analysis"
+	"github.com/Seregams/zed-dependency-guard/server/internal/core/document"
+	"github.com/Seregams/zed-dependency-guard/server/internal/core/domain"
+	"github.com/Seregams/zed-dependency-guard/server/internal/core/lsp"
+	"github.com/Seregams/zed-dependency-guard/server/internal/languages/javascript"
+	"github.com/Seregams/zed-dependency-guard/server/internal/languages/php"
+	"github.com/Seregams/zed-dependency-guard/server/internal/shared/lockfile"
+	"github.com/Seregams/zed-dependency-guard/server/internal/shared/semver"
+	"github.com/Seregams/zed-dependency-guard/server/tests/internal/lspclient"
+)
+
+func startSession(t *testing.T, languages ...domain.Language) *session {
+	t.Helper()
+	return startSessionWith(t, sessionOptions{lookups: noVersionChecks{}, registry: testRegistry, languages: languages})
+}
+
+func startSessionWithClock(t *testing.T, lookups analysis.Clock, languages ...domain.Language) *session {
+	t.Helper()
+	return startSessionWith(t, sessionOptions{lookups: lookups, registry: testRegistry, languages: languages})
+}
+
+func startSessionWith(t *testing.T, opts sessionOptions) *session {
+	t.Helper()
+
+	serverSide, clientSide := net.Pipe()
+	if err := clientSide.SetDeadline(time.Now().Add(testTimeout)); err != nil {
+		t.Fatalf("set pipe deadline: %v", err)
+	}
+	t.Cleanup(func() { clientSide.Close() })
+
+	s := &session{
+		client:    lspclient.New(clientSide, clientSide),
+		conn:      clientSide,
+		documents: document.NewStore(),
+		done:      make(chan runResult, 1),
+	}
+	if opts.vulnerabilities == nil {
+		opts.vulnerabilities = knownVulnerabilities{}
+	}
+	cfg := analysis.DefaultConfig(slog.New(slog.DiscardHandler), append([]domain.Language{
+		{Manifests: javascript.ManifestParser{}, Registry: opts.registry, Versions: semver.NPM(), Lockfiles: npmLockfiles(), Vulnerabilities: opts.vulnerabilities},
+		{
+			Manifests: php.ManifestParser{}, Registry: opts.registry, Versions: semver.NPM(), Lockfiles: noLockfiles{},
+			Vulnerabilities: opts.vulnerabilities, Runtimes: opts.runtimes,
+		},
+	}, opts.languages...))
+	cfg.Clock = opts.lookups
+	cfg.NotifyInterval = testNotifyInterval
+	server := lsp.New(lsp.Config{
+		Version:   "test",
+		Logger:    slog.New(slog.DiscardHandler),
+		Documents: s.documents,
+		Analysis:  cfg,
+		Clock:     fixedClock{},
+	})
+	go func() {
+		code, err := server.Run(context.Background(), serverSide)
+		s.done <- runResult{code: code, err: err}
+	}()
+	return s
+}
+
+func (s *session) mustCall(t *testing.T, method string, params any) lspclient.Message {
+	t.Helper()
+	resp, err := s.client.Call(method, params)
+	if err != nil {
+		t.Fatalf("call %s: %v", method, err)
+	}
+	if resp.Error != nil {
+		t.Fatalf("call %s: unexpected error %d %q", method, resp.Error.Code, resp.Error.Message)
+	}
+	return resp
+}
+
+func (s *session) mustSend(t *testing.T, method string, params any) int {
+	t.Helper()
+	id, err := s.client.Send(method, params)
+	if err != nil {
+		t.Fatalf("send %s: %v", method, err)
+	}
+	return id
+}
+
+func (s *session) mustWaitResponse(t *testing.T, id int) lspclient.Message {
+	t.Helper()
+	resp, err := s.client.WaitResponse(id)
+	if err != nil {
+		t.Fatalf("wait for response %d: %v", id, err)
+	}
+	return resp
+}
+
+func (s *session) waitPreempted(t *testing.T) {
+	t.Helper()
+	for range 2 {
+		s.mustNotify(t, "$/cancelRequest", map[string]any{"id": "barrier"})
+	}
+}
+
+func (s *session) mustNotify(t *testing.T, method string, params any) {
+	t.Helper()
+	if err := s.client.Notify(method, params); err != nil {
+		t.Fatalf("notify %s: %v", method, err)
+	}
+}
+
+func (s *session) waitExit(t *testing.T) runResult {
+	t.Helper()
+	select {
+	case result := <-s.done:
+		return result
+	case <-time.After(testTimeout):
+		t.Fatal("server did not stop")
+		return runResult{}
+	}
+}
+
+func (s *session) waitProcessed(t *testing.T) {
+	t.Helper()
+	resp, err := s.client.Call("dependencyGuard/test/barrier", nil)
+	if err != nil {
+		t.Fatalf("barrier request: %v", err)
+	}
+	if resp.Error == nil || resp.Error.Code != codeMethodNotFound {
+		t.Fatalf("barrier request: want method-not-found error, got %+v", resp)
+	}
+}
+
+func initializeStep() step {
+	return step{method: "initialize", params: lspclient.InitializeParams()}
+}
+
+func shutdownStep() step {
+	return step{method: "shutdown"}
+}
+
+func npmLockfiles() *javascript.LockfileResolver {
+	return javascript.NewLockfileResolver(lockfile.NewReader(javascript.ParseLockfile))
+}
+
+func (noLockfiles) LockfileNames() []string {
+	return []string{"composer.lock"}
+}
+
+func (noLockfiles) Resolve(context.Context, domain.Manifest) (domain.Resolution, error) {
+	return domain.Resolution{
+		Status:    domain.LockfileStatusMissing,
+		Lockfiles: []string{},
+		Installed: domain.InstalledPackages{All: []domain.PackageVersion{}, TopLevel: []domain.InstalledVersion{}},
+	}, nil
+}
+
+func (p blockingParser) Supports(path string) bool {
+	return filepath.Base(path) == p.fileName
+}
+
+func (p blockingParser) Parse(context.Context, domain.Source) (domain.Manifest, error) {
+	<-p.release
+	return domain.Manifest{}, nil
+}
+
+func (r fakeRegistry) FetchMetadata(_ context.Context, pkg domain.Package) (domain.PackageMetadata, error) {
+	versions, ok := r.versions[pkg.Name]
+	if !ok {
+		return domain.PackageMetadata{}, fmt.Errorf("%s: %w", pkg.Name, domain.ErrNotFound)
+	}
+	return domain.PackageMetadata{Versions: versions}, nil
+}
+
+func (r fakeRegistry) FetchDetails(_ context.Context, pkg domain.Package) (domain.PackageDetails, error) {
+	details, ok := r.details[pkg.Name]
+	if !ok {
+		return domain.PackageDetails{}, fmt.Errorf("%s: %w", pkg.Name, domain.ErrNotFound)
+	}
+	return details, nil
+}
+
+func (r slowDetails) FetchDetails(ctx context.Context, _ domain.Package) (domain.PackageDetails, error) {
+	<-ctx.Done()
+	return domain.PackageDetails{}, ctx.Err()
+}
+
+func (fixedClock) Now() time.Time {
+	return testNow
+}
+
+func (noVersionChecks) Sleep(context.Context, time.Duration) error {
+	return errVersionChecksOff
+}
+
+func (noVersionChecks) Now() time.Time {
+	return testNow
+}
+
+func (immediateVersionChecks) Now() time.Time {
+	return testNow
+}
+
+func (immediateVersionChecks) Sleep(ctx context.Context, d time.Duration) error {
+	if d != testNotifyInterval {
+		return nil
+	}
+	<-ctx.Done()
+	return ctx.Err()
+}
+
+func (s *session) hover(t *testing.T, uri string, line, character int) (hoverResult, bool) {
+	t.Helper()
+	resp := s.mustCall(t, "textDocument/hover", map[string]any{
+		"textDocument": map[string]any{"uri": uri},
+		"position":     map[string]any{"line": line, "character": character},
+	})
+	if string(resp.Result) == "null" {
+		return hoverResult{}, false
+	}
+	var got hoverResult
+	if err := json.Unmarshal(resp.Result, &got); err != nil {
+		t.Fatalf("decode hover %s: %v", resp.Result, err)
+	}
+	return got, true
+}
+
+func (v knownVulnerabilities) FetchVulnerabilities(
+	_ context.Context, packages []domain.PackageVersion,
+) (map[domain.PackageVersion]domain.VulnerabilityReport, error) {
+	reports := map[domain.PackageVersion]domain.VulnerabilityReport{}
+	for _, pkg := range packages {
+		vulns, ok := v[pkg]
+		if !ok {
+			vulns = []domain.Vulnerability{}
+		}
+		reports[pkg] = domain.VulnerabilityReport{Vulnerabilities: vulns}
+	}
+	return reports, nil
+}

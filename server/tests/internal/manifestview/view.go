@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
+	"github.com/Seregams/zed-dependency-guard/server/internal/core/domain"
 )
 
 func JSON(t *testing.T, text string, parsed domain.Manifest) []byte {

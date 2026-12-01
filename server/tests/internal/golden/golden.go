@@ -6,6 +6,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/Seregams/zed-dependency-guard/server/internal/core/domain"
 )
 
 func AssertJSON(t *testing.T, path string, got []byte) {
@@ -17,6 +19,23 @@ func AssertJSON(t *testing.T, path string, got []byte) {
 	}
 	pretty.WriteByte('\n')
 	assertFile(t, path, pretty.Bytes())
+}
+
+func AssertInstalled(t *testing.T, path string, installed domain.InstalledPackages) {
+	t.Helper()
+
+	out := goldenInstalled{All: []goldenPackage{}, TopLevel: []goldenTopLevel{}}
+	for _, p := range installed.All {
+		out.All = append(out.All, goldenPackage{Ecosystem: string(p.Package.Ecosystem), Name: p.Package.Name, Version: p.Version})
+	}
+	for _, p := range installed.TopLevel {
+		out.TopLevel = append(out.TopLevel, goldenTopLevel{Dependency: p.DependencyName, Name: p.Package.Name, Version: p.Version})
+	}
+	data, err := json.Marshal(out)
+	if err != nil {
+		t.Fatalf("marshal installed packages: %v", err)
+	}
+	AssertJSON(t, path, data)
 }
 
 func AssertText(t *testing.T, path string, got string) {
