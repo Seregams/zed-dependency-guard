@@ -2,8 +2,6 @@ package analysis
 
 import "github.com/Seregams/zed-dependency-guard/server/internal/domain"
 
-// carryOverUntouched gives a version that failed to parse the declarations of the previous version outside
-// the edited region, shifted by the edit. It assumes a.mu is held.
 func (a *Analyzer) carryOverUntouched(doc Document) {
 	state, ok := a.documents[doc.Key]
 	if !ok {

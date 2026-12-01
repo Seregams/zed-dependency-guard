@@ -11,8 +11,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// lookUp waits for Debounce, then fetches every constrained package and resolves the lock-file in parallel,
-// storing each answer as it arrives unless a newer analysis has started.
 func (a *Analyzer) lookUp(ctx context.Context, run lookupRun) {
 	if err := a.cfg.Clock.Sleep(ctx, a.cfg.Debounce); err != nil {
 		return
@@ -45,8 +43,6 @@ func (a *Analyzer) lookUp(ctx context.Context, run lookupRun) {
 	close(stored)
 }
 
-// notifyStored calls onLookedUp after stores, at least NotifyInterval apart: Zed drops hints when a refresh
-// overlaps the one before it (D-028). Only the first call comes sooner, when the run ends.
 func (a *Analyzer) notifyStored(ctx, finished context.Context, run lookupRun, stored chan struct{}) {
 	wait := finished
 	for range stored {
@@ -153,8 +149,6 @@ func outcomeOf(dep domain.Dependency, metadata domain.PackageMetadata, fetchErr 
 	return outcome{latest: latest}
 }
 
-// latestAvoidingDeprecated picks each version as npm does: the newest one not deprecated, or the newest
-// deprecated one when every candidate is.
 func latestAvoidingDeprecated(versions domain.VersionScheme, requirement string, metadata domain.PackageMetadata) (domain.LatestVersions, error) {
 	all, err := versions.Latest(requirement, metadata.Versions)
 	if err != nil {

@@ -8,8 +8,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// Installed tells what the lock-file installs for dep by the last stored resolution. It reports false before
-// any resolution and when the lock-file could not be read.
 func (a *Analyzer) Installed(key string, dep domain.Dependency) (Installation, bool) {
 	a.mu.RLock()
 	defer a.mu.RUnlock()
@@ -50,8 +48,6 @@ func (a *Analyzer) LockfileNames() []string {
 	return slices.Compact(names)
 }
 
-// installedVersion is the top-level version where the lock-file records one, otherwise the newest installed
-// version the requirement allows, or the only one.
 func installedVersion(dep domain.Dependency, installed domain.InstalledPackages, versions domain.VersionScheme) string {
 	if len(installed.TopLevel) > 0 {
 		for _, top := range installed.TopLevel {

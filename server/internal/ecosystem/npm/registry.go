@@ -25,7 +25,6 @@ func NewRegistry(cfg RegistryConfig) *Registry {
 	}
 }
 
-// FetchMetadata reads the abbreviated document npm install uses, through the metadata cache.
 func (r *Registry) FetchMetadata(ctx context.Context, pkg domain.Package) (domain.PackageMetadata, error) {
 	metadata, err := r.metadata.GetOrFetch(ctx, pkg.Name, func(ctx context.Context) (domain.PackageMetadata, error) {
 		return r.download(ctx, pkg.Name)
@@ -36,8 +35,6 @@ func (r *Registry) FetchMetadata(ctx context.Context, pkg domain.Package) (domai
 	return metadata, nil
 }
 
-// FetchDetails reads the full document, which can weigh megabytes, so only on demand and through the details
-// cache.
 func (r *Registry) FetchDetails(ctx context.Context, pkg domain.Package) (domain.PackageDetails, error) {
 	details, err := r.details.GetOrFetch(ctx, pkg.Name, func(ctx context.Context) (domain.PackageDetails, error) {
 		return r.downloadDetails(ctx, pkg.Name)
@@ -113,7 +110,6 @@ func (r *Registry) download(ctx context.Context, name string) (domain.PackageMet
 	return domain.PackageMetadata{Versions: versions, Deprecated: deprecated, Tags: tags}, nil
 }
 
-// escapedName escapes a scoped name as npm does: @scope%2fname stays one path segment.
 func escapedName(name string) string {
 	return strings.ReplaceAll(url.PathEscape(name), escapedSlash, npmEscapedSlash)
 }

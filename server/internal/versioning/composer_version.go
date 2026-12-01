@@ -8,8 +8,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// normalizeComposerVersion reads a release as Composer's VersionParser::normalize does: 1.2-RC1 is
-// 1.2.0.0-RC1. Branches such as dev-main are an error: only releases are compared.
 func normalizeComposerVersion(text string) (composerVersion, error) {
 	version := strings.TrimSpace(text)
 	if match := composerAliasPattern.FindStringSubmatch(version); match != nil {
@@ -71,7 +69,6 @@ func expandStability(name string) string {
 	return lower
 }
 
-// composerStabilityOf follows Composer's VersionParser::parseStability; patch releases are stable.
 func composerStabilityOf(version string) stability {
 	version = composerRefPattern.ReplaceAllString(version, "")
 	if strings.HasPrefix(version, "dev-") || strings.HasSuffix(version, composerDevSuffix) {
@@ -102,7 +99,6 @@ func (v composerVersion) number(index int) string {
 	return v.parts[index]
 }
 
-// phpVersionParts splits a version the way PHP's version_compare reads it.
 func phpVersionParts(version string) []string {
 	var canonical strings.Builder
 	for i := 0; i < len(version); i++ {
@@ -130,8 +126,6 @@ func writeDot(b *strings.Builder) {
 	}
 }
 
-// comparePHPVersions orders versions as PHP's version_compare does: numbers by value, words by rank (dev <
-// alpha < beta < RC < a number < patch).
 func comparePHPVersions(a, b []string) int {
 	for i := range min(len(a), len(b)) {
 		if order := comparePHPParts(a[i], b[i]); order != 0 {

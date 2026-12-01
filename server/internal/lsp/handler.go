@@ -7,7 +7,6 @@ import (
 	"golang.org/x/exp/jsonrpc2"
 )
 
-// handle routes one client message and enforces the LSP lifecycle.
 func (s *Server) handle(ctx context.Context, req *jsonrpc2.Request) (any, error) {
 	if req.Method == methodExit {
 		s.requestExit()

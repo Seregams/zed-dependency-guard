@@ -8,8 +8,6 @@ import (
 	protocol "typefox.dev/lsp"
 )
 
-// watchLockfiles asks the client to report changes of the lock-files the ecosystems read, when it supports
-// dynamic registration.
 func (s *Server) watchLockfiles(ctx context.Context) {
 	if !s.clientSupport().watchedFiles {
 		return

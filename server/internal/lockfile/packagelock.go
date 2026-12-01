@@ -10,8 +10,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// readPackageLock reads "packages" of lock-file versions 2 and 3, or the nested "dependencies" of version 1,
-// as npm does.
 func readPackageLock(_ context.Context, source domain.LockfileSource) ([]install, error) {
 	var lock *packageLock
 	if err := json.Unmarshal([]byte(source.Text), &lock); err != nil {
@@ -43,8 +41,6 @@ func packageInstalls(packages map[string]packageLockEntry) []install {
 	return installs
 }
 
-// installFolder takes the folder from a path in "packages": node_modules/a/node_modules/@scope/b gives
-// @scope/b. A path outside node_modules is not an install.
 func installFolder(path string) (folder string, topLevel, ok bool) {
 	at := strings.LastIndex(path, installDir)
 	if at < 0 || (at > 0 && path[at-1] != '/') {
@@ -67,7 +63,6 @@ func dependencyInstalls(dependencies map[string]packageLockDependency, topLevel 
 	return installs
 }
 
-// aliasTarget reads the package behind a version 1 alias such as npm:chalk@2.4.2.
 func aliasTarget(folder, version string) (name, targetVersion string, ok bool) {
 	target, aliased := strings.CutPrefix(version, aliasPrefix)
 	if !aliased {
@@ -80,8 +75,6 @@ func aliasTarget(folder, version string) (name, targetVersion string, ok bool) {
 	return target[:at], target[at+len(versionMarker):], true
 }
 
-// fromRegistry tells a registry install from one taken from git, a local path or a tarball. A registry
-// install may have no resolved URL.
 func fromRegistry(resolved, version string) bool {
 	remote := resolved == "" || strings.HasPrefix(resolved, httpsPrefix) || strings.HasPrefix(resolved, httpPrefix)
 	return remote && versionStartPattern.MatchString(version)

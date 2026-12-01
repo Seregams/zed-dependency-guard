@@ -20,8 +20,6 @@ func (r *LockfileResolver) LockfileNames() []string {
 	return []string{lockfileName}
 }
 
-// Resolve reads composer.lock next to the manifest, with versions stripped of their leading v as the
-// registry's are.
 func (r *LockfileResolver) Resolve(ctx context.Context, manifest domain.Manifest) (domain.Resolution, error) {
 	path := filepath.Join(filepath.Dir(manifest.Path), lockfileName)
 	info, err := os.Stat(path)

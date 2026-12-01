@@ -19,8 +19,6 @@ func (ManifestParser) Supports(path string) bool {
 	return !slices.Contains(dirs, installDirName)
 }
 
-// Parse reads require and require-dev of composer.json. Composer compares package names ignoring case, so the
-// last spelling wins.
 func (ManifestParser) Parse(_ context.Context, source domain.ManifestSource) (domain.Manifest, error) {
 	root, err := jsonpos.Parse(source.Text)
 	if err != nil {
@@ -38,7 +36,6 @@ func (ManifestParser) Parse(_ context.Context, source domain.ManifestSource) (do
 	return domain.Manifest{Path: source.Path, Dependencies: dependencies, PlatformVersions: platformVersions(root)}, nil
 }
 
-// platformVersions reads config.platform, the versions Composer assumes instead of the installed ones.
 func platformVersions(root jsonpos.Value) map[string]string {
 	versions := map[string]string{}
 	config, ok := root.Lookup(configKey)
@@ -86,8 +83,6 @@ func declaredAgain(name string, later []jsonpos.Member) bool {
 	return slices.ContainsFunc(later, func(m jsonpos.Member) bool { return strings.EqualFold(m.Key, name) })
 }
 
-// classifySpec tells platform requirements from packages. Of platform requirements only PHP names a package,
-// the runtime whose vulnerabilities are checked.
 func classifySpec(name, constraint string) domain.Spec {
 	switch {
 	case strings.EqualFold(name, PHP.Name):

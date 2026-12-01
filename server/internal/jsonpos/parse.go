@@ -8,8 +8,6 @@ import (
 	"strings"
 )
 
-// Parse reads a JSON document into values with byte ranges into text; the range of a string includes its
-// quotes. Duplicate keys are kept. Invalid JSON is a *SyntaxError.
 func Parse(text string) (Value, error) {
 	base := 0
 	if strings.HasPrefix(text, byteOrderMark) {

@@ -11,8 +11,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/config"
 )
 
-// didChangeConfiguration applies the client's settings and analyzes the open documents again when they
-// change. Settings that cannot be read keep their defaults, and the user is told once.
 func (s *Server) didChangeConfiguration(ctx context.Context, req *jsonrpc2.Request) {
 	params, ok := decodeNotification[configurationParams](s.logger, req)
 	if !ok {

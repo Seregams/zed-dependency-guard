@@ -9,8 +9,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// NewVulnerabilitySource asks php about PHP itself and packages about the rest: package databases do not
-// cover the runtime.
 func NewVulnerabilitySource(packages, php domain.VulnerabilitySource) *VulnerabilitySource {
 	return &VulnerabilitySource{packages: packages, php: php}
 }

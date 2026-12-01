@@ -20,8 +20,6 @@ func DefaultConfig(logger *slog.Logger, ecosystems []Ecosystem) Config {
 	}
 }
 
-// New builds an analyzer. onLookedUp is called from a background goroutine once lookups of a document version
-// are stored, at most once per NotifyInterval; its ctx is cancelled when a newer version is analyzed.
 func New(cfg Config, onLookedUp func(ctx context.Context, key string, version int32)) *Analyzer {
 	cfg.Ecosystems = slices.Clone(cfg.Ecosystems)
 	return &Analyzer{
@@ -33,8 +31,6 @@ func New(cfg Config, onLookedUp func(ctx context.Context, key string, version in
 	}
 }
 
-// Configure applies settings to lookups started from now on. Turning vulnerability checks off drops what
-// earlier checks found.
 func (a *Analyzer) Configure(settings Settings) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
@@ -51,9 +47,6 @@ func (a *Analyzer) Supports(path string) bool {
 	return ok
 }
 
-// Analyze parses a document and, after Debounce, looks up its dependencies in the background with at most
-// MaxFetches registry requests at once. A newer version, a failed parse or Forget cancels the lookup in
-// flight. When the parse fails, the declarations the edit did not touch carry over from the previous version.
 func (a *Analyzer) Analyze(ctx context.Context, doc Document) error {
 	ecosystem, ok := a.ecosystemFor(doc.Source.Path)
 	if !ok {
@@ -113,9 +106,6 @@ func (a *Analyzer) DependencyAt(key string, version int32, offset int) (domain.D
 	return domain.Dependency{}, false
 }
 
-// Lookups returns what the last stored lookup found for each constrained dependency of exactly this version,
-// in manifest order. Entries survive edits elsewhere in the document until a newer lookup is stored. It
-// reports false for any version but the parsed one.
 func (a *Analyzer) Lookups(key string, version int32) ([]Lookup, bool) {
 	a.mu.RLock()
 	defer a.mu.RUnlock()
@@ -158,7 +148,6 @@ func (a *Analyzer) registryOf(key string) (domain.Registry, bool) {
 	return state.snapshot.ecosystem.Registry, true
 }
 
-// stateAt returns the state of a document while its snapshot is of version. It assumes a.mu is held.
 func (a *Analyzer) stateAt(key string, version int32) (*documentState, bool) {
 	state, ok := a.documents[key]
 	if !ok || state.snapshot.version != version {
@@ -167,8 +156,6 @@ func (a *Analyzer) stateAt(key string, version int32) (*documentState, bool) {
 	return state, true
 }
 
-// stateOfRun returns the state of the document of run while run belongs to its latest analysis. It
-// assumes a.mu is held.
 func (a *Analyzer) stateOfRun(run lookupRun) (*documentState, bool) {
 	state, ok := a.documents[run.key]
 	if !ok || state.snapshot.generation != run.generation {

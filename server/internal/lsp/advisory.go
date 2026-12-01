@@ -14,8 +14,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/textpos"
 )
 
-// unaffectedAction replaces the written version with the nearest unaffected one, as the preferred fix of the
-// vulnerability diagnostic. There is none when that version is already written.
 func unaffectedAction(uri protocol.DocumentURI, text string, mapper *textpos.Mapper, e analysis.Exposure, vulnerable diagnosticKind) (protocol.CodeAction, bool, error) {
 	written, nearest := e.VersionRange, e.NearestUnaffected
 	if !e.VersionEditable || nearest == "" || text[written.Start:written.End] == nearest {

@@ -8,7 +8,6 @@ import (
 	"testing"
 )
 
-// AssertJSON compares indented JSON with the golden file at path; with -update it rewrites the file instead.
 func AssertJSON(t *testing.T, path string, got []byte) {
 	t.Helper()
 
@@ -20,7 +19,6 @@ func AssertJSON(t *testing.T, path string, got []byte) {
 	assertFile(t, path, pretty.Bytes())
 }
 
-// AssertText compares text with the golden file at path; with -update it rewrites the file instead.
 func AssertText(t *testing.T, path string, got string) {
 	t.Helper()
 	assertFile(t, path, []byte(got))

@@ -7,8 +7,6 @@ import (
 	"unicode/utf8"
 )
 
-// NewMapper indexes line starts once. Positions count UTF-8 bytes for EncodingUTF8 and UTF-16 code units
-// otherwise.
 func NewMapper(text string, encoding Encoding) *Mapper {
 	return &Mapper{text: text, encoding: encoding, lineStarts: lineStarts(text)}
 }
@@ -28,8 +26,6 @@ func (m *Mapper) Position(offset int) (Position, error) {
 	return Position{Line: line, Character: m.units(m.text[m.lineStarts[line]:offset])}, nil
 }
 
-// Offset converts a position to a byte offset. A character past the end of its line points to the end of the
-// line, one inside a character to its start.
 func (m *Mapper) Offset(pos Position) (int, error) {
 	if pos.Line < 0 || pos.Character < 0 || pos.Line >= len(m.lineStarts) {
 		return 0, fmt.Errorf("position %d:%d in %d lines: %w", pos.Line, pos.Character, len(m.lineStarts), ErrOutOfRange)

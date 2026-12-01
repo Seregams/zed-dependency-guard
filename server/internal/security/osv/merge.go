@@ -9,7 +9,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// mergeAliases joins vulnerabilities that share an ID or an alias, directly or through another one.
 func mergeAliases(vulns []domain.Vulnerability) []domain.Vulnerability {
 	groups := []aliasGroup{}
 	for _, vuln := range vulns {
@@ -58,8 +57,6 @@ func (g *aliasGroup) absorb(other aliasGroup) {
 	g.members = append(g.members, other.members...)
 }
 
-// merge takes the smallest ID of the group, the first summary in ID order and the highest severity; the other
-// IDs become aliases.
 func (g aliasGroup) merge() domain.Vulnerability {
 	members := slices.SortedFunc(slices.Values(g.members), compareIDs)
 	merged := domain.Vulnerability{

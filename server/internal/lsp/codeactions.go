@@ -84,8 +84,6 @@ func (s *Server) codeAction(req *jsonrpc2.Request) (any, error) {
 	return actions, nil
 }
 
-// updateActions offers the latest versions that differ from the written one and from offered, the version
-// another action already offers.
 func updateActions(
 	uri protocol.DocumentURI, text string, mapper *textpos.Mapper, lookup analysis.Lookup, offered string, outdatedKind diagnosticKind,
 ) ([]protocol.CodeAction, error) {

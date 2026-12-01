@@ -18,8 +18,6 @@ func NewRuntimeResolver(php PHPProbe) *RuntimeResolver {
 	return &RuntimeResolver{php: php, versions: cache.New[string](versions)}
 }
 
-// Runtimes takes the PHP version from config.platform.php, as Composer does, or else from php on PATH, cut at
-// the first ~, + or - like Composer: 8.1.2-1ubuntu2 reads 8.1.2.
 func (r *RuntimeResolver) Runtimes(ctx context.Context, manifest domain.Manifest) []domain.RuntimeVersion {
 	requiresPHP := slices.ContainsFunc(manifest.Dependencies, func(dep domain.Dependency) bool {
 		return dep.Spec.Kind == domain.SpecKindPlatform && dep.Spec.Package == PHP
@@ -46,8 +44,6 @@ func (r *RuntimeResolver) Runtimes(ctx context.Context, manifest domain.Manifest
 	return []domain.RuntimeVersion{{PackageVersion: domain.PackageVersion{Package: PHP, Version: release}, Origin: origin}}
 }
 
-// Version runs php from PATH without php.ini and returns PHP_VERSION. A php found through a relative
-// directory of PATH is not run.
 func (p LocalPHP) Version(ctx context.Context) (string, error) {
 	path, err := exec.LookPath(phpCommand)
 	if err != nil {

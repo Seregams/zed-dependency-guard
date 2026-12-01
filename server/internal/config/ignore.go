@@ -15,7 +15,6 @@ func (i Ignore) ActiveAt(now time.Time) bool {
 	return expires.IsZero() || now.Before(expires)
 }
 
-// Expires is the start of the day after Until, in local time; zero without an end date.
 func (i Ignore) Expires() time.Time {
 	if i.Until.IsZero() {
 		return time.Time{}
@@ -31,8 +30,6 @@ func (d Date) String() string {
 	return fmt.Sprintf("%04d-%02d-%02d", d.Year, d.Month, d.Day)
 }
 
-// readIgnores leaves out an entry without a name or with an unreadable date, so a typo never ignores more, or
-// for longer, than meant.
 func readIgnores[T any](path, nameField string, value json.RawMessage, build func(name string, ignore Ignore) T) ([]T, error) {
 	ignores := []T{}
 	if isAbsent(value) {

@@ -11,8 +11,6 @@ func Composer() ComposerScheme {
 	return ComposerScheme{}
 }
 
-// Latest picks versions as Composer installs them: matching the requirement and at least as stable as it asks
-// for, which is stable unless it has an @ flag or names a pre-release.
 func (ComposerScheme) Latest(requirement string, versions []string) (domain.LatestVersions, error) {
 	constraint, err := parseComposerConstraint(requirement)
 	if err != nil {
@@ -59,16 +57,12 @@ func writtenComposerVersion(requirement string) (composerVersion, bool) {
 	return version, err == nil
 }
 
-// keepsComposerLine tells whether v is newer than written within Composer's caret line: the major version, or
-// the minor one below 1.0.0.
 func keepsComposerLine(written, v composerVersion) bool {
 	sameMajor := compareNumbers(written.number(0), v.number(0)) == 0
 	sameMinor := compareNumbers(written.number(1), v.number(1)) == 0
 	return v.compare(written) > 0 && sameMajor && (compareNumbers(written.number(0), composerZero) != 0 || sameMinor)
 }
 
-// aboveConstraint tells whether c lies above every version the constraint admits. A pre-release inside the
-// range is not admitted, yet not above it.
 func aboveConstraint(constraint composerConstraint, c, compatible composerCandidate) bool {
 	if !c.ok || constraint.admits(c.version) {
 		return false
@@ -83,8 +77,6 @@ func aboveConstraint(constraint composerConstraint, c, compatible composerCandid
 	return !bounded || c.version.compare(lowest) > 0
 }
 
-// VersionSpan needs three numbers after a tilde: ~1.2 admits 1.x while ~1.2.3 admits only 1.2.x, so writing a
-// full version would narrow the range.
 func (ComposerScheme) VersionSpan(requirement string) (domain.ByteRange, bool) {
 	match := composerSimplePattern.FindStringSubmatchIndex(requirement)
 	if match == nil {
@@ -104,8 +96,6 @@ func (ComposerScheme) VersionSpan(requirement string) (domain.ByteRange, bool) {
 	return span, true
 }
 
-// Compare orders versions as Composer does: 1.2 equals 1.2.0, dev comes before alpha, and 1.0.0-p1 after
-// 1.0.0.
 func (ComposerScheme) Compare(a, b string) (int, error) {
 	first, err := normalizeComposerVersion(a)
 	if err != nil {

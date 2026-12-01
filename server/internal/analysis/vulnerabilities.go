@@ -12,15 +12,11 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// Exposures lists the dependencies of exactly this version whose installed version the last check found
-// vulnerable, ignored vulnerabilities aside. A dependency whose installed version changed since the check is
-// left out. A platform requirement is never editable: raising it does not upgrade the runtime.
 func (a *Analyzer) Exposures(key string, version int32) ([]Exposure, bool) {
 	found, ok := a.Findings(key, version)
 	return slices.DeleteFunc(found, func(e Exposure) bool { return len(e.Vulnerabilities) == 0 }), ok
 }
 
-// Findings lists what Exposures lists and the dependencies with only ignored vulnerabilities.
 func (a *Analyzer) Findings(key string, version int32) ([]Exposure, bool) {
 	a.mu.RLock()
 	defer a.mu.RUnlock()
@@ -60,9 +56,6 @@ func (a *Analyzer) Findings(key string, version int32) ([]Exposure, bool) {
 	return exposures, true
 }
 
-// checkVulnerabilities checks the installed version of every constrained dependency and of each runtime a
-// platform requirement names, and stores the vulnerable ones with their nearest unaffected version. It
-// reports whether it stored. A failed check keeps the previous result and stores why it failed.
 func (a *Analyzer) checkVulnerabilities(ctx context.Context, run lookupRun, resolution domain.Resolution) bool {
 	installed := installedRequirements(run, resolution)
 	origins := map[requirement]string{}
@@ -108,8 +101,6 @@ func (a *Analyzer) checkVulnerabilities(ctx context.Context, run lookupRun, reso
 	return a.storeExposuresIfCurrent(run, exposures, unchecked)
 }
 
-// VulnerabilityCheckError tells why the last check could not check the installed version of dep; nil when it
-// was checked or is no longer installed.
 func (a *Analyzer) VulnerabilityCheckError(key string, version int32, dep domain.Dependency) error {
 	a.mu.RLock()
 	defer a.mu.RUnlock()
@@ -165,8 +156,6 @@ func installedRequirements(run lookupRun, resolution domain.Resolution) map[requ
 	return installed
 }
 
-// nearestUnaffected confirms each candidate with the vulnerability source and passes over one with
-// vulnerabilities of its own, for at most maxNearestChecks rounds.
 func (a *Analyzer) nearestUnaffected(
 	ctx context.Context, run lookupRun, exposures map[requirement]exposure, ignores []VulnerabilityIgnore,
 ) map[requirement]string {

@@ -103,10 +103,6 @@ func (s *session) mustWaitResponse(t *testing.T, id int) lspclient.Message {
 	return resp
 }
 
-// waitPreempted returns once the server has passed every message sent so far to its preempter, even
-// while a handler blocks the message queue. The server reads one message, hands it to the preempter
-// and only then reads the next, and a write to the pipe returns only once read: so the second of two
-// more messages is read only after the preempter has finished with everything sent before.
 func (s *session) waitPreempted(t *testing.T) {
 	t.Helper()
 	for range 2 {
@@ -132,8 +128,6 @@ func (s *session) waitExit(t *testing.T) runResult {
 	}
 }
 
-// waitProcessed returns once the server has handled every message sent so far: messages are handled
-// in order, so the error reply to an unknown request comes only after all earlier notifications.
 func (s *session) waitProcessed(t *testing.T) {
 	t.Helper()
 	resp, err := s.client.Call("dependencyGuard/test/barrier", nil)
@@ -217,8 +211,6 @@ func (immediateLookups) Now() time.Time {
 	return testNow
 }
 
-// Sleep lets a lookup start at once and never lets the notify interval run out, so a lookup notifies
-// once, when all its packages are in.
 func (immediateLookups) Sleep(ctx context.Context, d time.Duration) error {
 	if d != testNotifyInterval {
 		return nil

@@ -12,8 +12,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/textpos"
 )
 
-// inlayHint answers from the last stored lookup and vulnerability check, so hints of untouched dependencies
-// stay while the user types.
 func (s *Server) inlayHint(req *jsonrpc2.Request) (any, error) {
 	var params protocol.InlayHintParams
 	if err := protocol.UnmarshalJSON(req.Params, &params); err != nil {

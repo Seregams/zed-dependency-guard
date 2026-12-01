@@ -31,8 +31,6 @@ func StdioStream(in io.ReadCloser, out io.Writer) io.ReadWriteCloser {
 	return stdioStream{ReadCloser: in, Writer: out}
 }
 
-// Run serves the protocol until exit, a closed stream or a cancelled ctx, and returns the exit code the
-// protocol requires.
 func (s *Server) Run(ctx context.Context, stream io.ReadWriteCloser) (int, error) {
 	conn, err := jsonrpc2.Dial(ctx, streamDialer{stream: stream}, binder{server: s})
 	if err != nil {

@@ -322,8 +322,6 @@ func openForHover(t *testing.T, initialize map[string]any, text string) *session
 	return openForHoverAt(t, initialize, hoverURI, text)
 }
 
-// openForHoverAt opens text at uri in a session whose registry knows nothing, so a hover shows only what
-// the manifest says about the dependency.
 func openForHoverAt(t *testing.T, initialize map[string]any, uri, text string) *session {
 	t.Helper()
 	s := startSessionWith(t, sessionOptions{lookups: noLookups{}, registry: fakeRegistry{}})

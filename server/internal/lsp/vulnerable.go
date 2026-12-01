@@ -18,8 +18,6 @@ func vulnerableDiagnostic(specRange protocol.Range, e analysis.Exposure, severit
 	return specDiagnostic(specRange, severity, vulnerableCode, vulnerableMessage(e))
 }
 
-// vulnerableHint labels a vulnerable dependency with the highest severity and the nearest unaffected version:
-// "⚠ HIGH → 4.17.21".
 func vulnerableHint(position protocol.Position, e analysis.Exposure) protocol.InlayHint {
 	label := vulnerableHintPrefix + unknownSeverityHint
 	if highest := bySeverity(e.Vulnerabilities)[0].Severity; highest != domain.SeverityUnknown {
@@ -155,8 +153,6 @@ func vulnerabilityItem(vuln domain.Vulnerability) string {
 	return item
 }
 
-// affectedText writes the ranges in npm syntax. Listed versions are shown only without ranges: for Packagist
-// and PyPI OSV lists every version its ranges cover.
 func affectedText(vuln domain.Vulnerability) string {
 	parts := []string{}
 	for _, r := range vuln.AffectedRanges {

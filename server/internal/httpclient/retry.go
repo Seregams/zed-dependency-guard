@@ -18,8 +18,6 @@ func (c *Client) delay(attempt int, retryAfter time.Duration) time.Duration {
 	return c.backoff(attempt)
 }
 
-// backoff doubles BaseDelay with every attempt up to MaxDelay and picks a random delay from the upper half,
-// so clients that failed together do not retry together.
 func (c *Client) backoff(attempt int) time.Duration {
 	ceiling := c.cfg.BaseDelay
 	for range attempt - 1 {

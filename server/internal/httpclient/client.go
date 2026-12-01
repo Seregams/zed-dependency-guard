@@ -31,16 +31,11 @@ func New(cfg Config) *Client {
 	return &Client{cfg: cfg, http: &http.Client{}, unreachable: map[string]bool{}}
 }
 
-// Get fetches req.URL and returns the body of a 2xx response. Timeouts, network failures, 429 and 5xx are
-// retried up to MaxAttempts, after Retry-After or a backoff. Errors wrap a domain error class and never show
-// credentials. A host that could not be reached is tried once, without retries, until it answers again.
 func (c *Client) Get(ctx context.Context, req Request) ([]byte, error) {
 	result, err := c.send(ctx, http.MethodGet, req, nil)
 	return result.body, err
 }
 
-// GetPage also returns the next page from the Link header. A next page on another host is an error, so the
-// caller's headers never reach a server it did not choose.
 func (c *Client) GetPage(ctx context.Context, req Request) (Page, error) {
 	result, err := c.send(ctx, http.MethodGet, req, nil)
 	if err != nil {
@@ -57,7 +52,6 @@ func (c *Client) GetPage(ctx context.Context, req Request) (Page, error) {
 	return Page{Body: result.body, Next: next}, nil
 }
 
-// Post sends body with the retries of Get, so it is only for requests that are safe to repeat.
 func (c *Client) Post(ctx context.Context, req Request, body []byte) ([]byte, error) {
 	result, err := c.send(ctx, http.MethodPost, req, body)
 	return result.body, err
@@ -147,7 +141,6 @@ func drain(body io.Reader) {
 	_, _ = io.Copy(io.Discard, io.LimitReader(body, drainLimitBytes))
 }
 
-// withoutURL drops the *url.Error wrapper: its message repeats the URL, which may carry credentials.
 func withoutURL(err error) error {
 	var urlErr *url.Error
 	if errors.As(err, &urlErr) {

@@ -197,8 +197,6 @@ func TestInlayHintInvalidParams(t *testing.T) {
 	}
 }
 
-// openLookedUp opens text as a client that supports inlay hint refresh and returns once the server asks
-// for the refresh that follows the stored registry lookup.
 func openLookedUp(t *testing.T, text string) *session {
 	t.Helper()
 	s := startSessionWithClock(t, immediateLookups{})

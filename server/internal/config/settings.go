@@ -22,8 +22,6 @@ func (s Settings) Equal(other Settings) bool {
 	return reflect.DeepEqual(s, other)
 }
 
-// Parse reads the client's settings. Absent, null, invalid and unknown settings keep their defaults; the
-// error lists the invalid and unknown ones, and the settings are usable either way.
 func Parse(raw []byte) (Settings, error) {
 	settings := Default()
 	sections, err := members("settings", raw)

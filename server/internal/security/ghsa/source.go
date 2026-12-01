@@ -34,8 +34,6 @@ func New(cfg Config) *Source {
 	}
 }
 
-// FetchVulnerabilities reads the published advisories of the GitHub repository each package comes from and
-// lists those whose ranges cover its version. Every advisory of a repository is taken to concern its package.
 func (s *Source) FetchVulnerabilities(
 	ctx context.Context, packages []domain.PackageVersion,
 ) (map[domain.PackageVersion]domain.VulnerabilityReport, error) {

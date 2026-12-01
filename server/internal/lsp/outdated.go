@@ -19,8 +19,6 @@ func outdated(lookups []analysis.Lookup) []analysis.Lookup {
 	return found
 }
 
-// outdatedHint labels an outdated dependency: "↑ 18.3.1 · 19.0.0". The tooltip sits on the label part: Zed
-// shows only the tooltip of the hovered part, never the hint's own.
 func outdatedHint(position protocol.Position, lookup analysis.Lookup) protocol.InlayHint {
 	latest, versions := lookup.Latest, []string{}
 	if latest.StableIsNewer {

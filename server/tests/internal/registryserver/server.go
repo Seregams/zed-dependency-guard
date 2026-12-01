@@ -6,7 +6,6 @@ import (
 	"testing"
 )
 
-// Start serves body with status for every request and records each request's URI and Accept header.
 func Start(t *testing.T, status int, body string) *Server {
 	t.Helper()
 	s := &Server{status: status, body: body}
@@ -21,7 +20,6 @@ func Start(t *testing.T, status int, body string) *Server {
 	return s
 }
 
-// OnlyRequest returns the one request the server got and fails the test when it got any other number.
 func (s *Server) OnlyRequest(t *testing.T) Request {
 	t.Helper()
 	s.mu.Lock()

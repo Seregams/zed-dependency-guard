@@ -19,7 +19,6 @@ func (ManifestParser) Supports(path string) bool {
 	return !slices.Contains(dirs, installDirName)
 }
 
-// Parse reads the dependency sections of package.json; as in npm, the last of duplicate keys wins.
 func (ManifestParser) Parse(_ context.Context, source domain.ManifestSource) (domain.Manifest, error) {
 	root, err := jsonpos.Parse(source.Text)
 	if err != nil {
@@ -76,8 +75,6 @@ func sectionDependencies(text string, root jsonpos.Value, s section) []domain.De
 	return dependencies
 }
 
-// requirementRange locates the requirement at the end of the spec string; it is empty when the string has
-// escapes.
 func requirementRange(text string, value jsonpos.Value, requirement string) domain.ByteRange {
 	start, end := value.Range.Start+len(quote), value.Range.End-len(quote)
 	literal := text[start:end] == value.Text

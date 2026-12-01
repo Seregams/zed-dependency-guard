@@ -10,8 +10,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// readComposerLock leaves out path packages and branches: neither is a registry release. Names are
-// lowercased, as Composer compares them.
 func readComposerLock(_ context.Context, source domain.LockfileSource) ([]install, error) {
 	var lock *composerLock
 	if err := json.Unmarshal([]byte(source.Text), &lock); err != nil {

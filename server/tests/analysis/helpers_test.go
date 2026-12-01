@@ -131,9 +131,6 @@ func newRegistry() *fakeRegistry {
 	}
 }
 
-// FetchMetadata answers from the fake's tables. With holdFirst set, the first call waits for it and
-// ignores ctx, as a registry that answers late would; a package in slow waits for its channel or ctx;
-// with hold set, every call waits for it or ctx.
 func (r *fakeRegistry) FetchMetadata(ctx context.Context, pkg domain.Package) (domain.PackageMetadata, error) {
 	first := r.begin(pkg.Name)
 	defer r.end()
@@ -212,8 +209,6 @@ func pendingClock() *fakeClock {
 	return &fakeClock{settled: make(chan struct{})}
 }
 
-// Sleep waits for the document to settle when asked for the debounce, and for tick when asked for the
-// notify interval; with no tick the interval never runs out, so a lookup notifies only when it ends.
 func (c *fakeClock) Sleep(ctx context.Context, d time.Duration) error {
 	release := c.tick
 	if d == testDebounce {
@@ -312,7 +307,6 @@ func (r *fakeResolver) LockfileNames() []string {
 	return r.names
 }
 
-// Resolve answers with what set gave last. With hold set, it waits for hold or ctx first.
 func (r *fakeResolver) Resolve(ctx context.Context, manifest domain.Manifest) (domain.Resolution, error) {
 	r.mu.Lock()
 	r.manifests = append(r.manifests, manifest)
@@ -357,7 +351,6 @@ func newVulnerabilities() *fakeVulnerabilities {
 	}
 }
 
-// FetchVulnerabilities answers from the fake's tables; with hold set, it first waits for it or ctx.
 func (v *fakeVulnerabilities) FetchVulnerabilities(
 	ctx context.Context, packages []domain.PackageVersion,
 ) (map[domain.PackageVersion]domain.VulnerabilityReport, error) {

@@ -7,9 +7,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// NearestUnaffected finds the lowest version above installed that none of vulns affects: first among the
-// versions requirement allows, then the stable ones of the same major, then all stable ones. Within a group a
-// version that is not deprecated wins. It is empty when none qualifies.
 func NearestUnaffected(
 	versions domain.VersionScheme, installed, requirement string, metadata domain.PackageMetadata, vulns []domain.Vulnerability,
 ) (string, error) {
@@ -67,7 +64,6 @@ func affectsAny(versions domain.VersionScheme, vulns []domain.Vulnerability, ver
 	return false, nil
 }
 
-// inRange evaluates range events, ordered by version, as OSV's IsVulnerable does.
 func inRange(versions domain.VersionScheme, events []domain.RangeEvent, version string) (bool, error) {
 	vulnerable, limited, belowLimit := false, false, false
 	for _, e := range events {

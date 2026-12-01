@@ -33,9 +33,6 @@ func New(cfg Config) *Source {
 	}
 }
 
-// FetchVulnerabilities lists the vulnerability IDs of each package version with batch queries and reads every
-// record once; withdrawn records are left out. A package whose records could not all be read gets an error,
-// since a partial list would hide what affects it. Records are cached by ID and modification time.
 func (s *Source) FetchVulnerabilities(
 	ctx context.Context, packages []domain.PackageVersion,
 ) (map[domain.PackageVersion]domain.VulnerabilityReport, error) {

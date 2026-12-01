@@ -7,7 +7,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// classifySpec reads a spec in the order npm-package-arg does; a protocol npm does not know is unsupported.
 func classifySpec(name, spec string) domain.Spec {
 	switch {
 	case strings.HasPrefix(spec, aliasPrefix):

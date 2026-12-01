@@ -23,9 +23,6 @@ func New[V any](cfg Config) *Cache[V] {
 	return &Cache[V]{cfg: cfg, entries: map[string]*list.Element{}, order: list.New()}
 }
 
-// GetOrFetch returns the value cached for key or calls fetch once for all concurrent callers. A value is
-// cached for TTL, an ErrNotFound error for NegativeTTL, other errors not at all. fetch is detached from the
-// cancellation of ctx, so it finishes for the other callers.
 func (c *Cache[V]) GetOrFetch(ctx context.Context, key string, fetch Fetch[V]) (V, error) {
 	if e, ok := c.lookupAndTouch(key); ok {
 		return e.value, e.err
@@ -44,7 +41,6 @@ func (c *Cache[V]) GetOrFetch(ctx context.Context, key string, fetch Fetch[V]) (
 	}
 }
 
-// Get returns the value cached for key while it is fresh; a cached error counts as none.
 func (c *Cache[V]) Get(key string) (V, bool) {
 	e, ok := c.lookupAndTouch(key)
 	if !ok || e.err != nil {

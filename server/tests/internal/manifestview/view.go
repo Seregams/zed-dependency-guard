@@ -9,8 +9,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// JSON renders the dependencies of a parsed manifest for a golden file, with each range shown both as
-// offsets and as the text of the manifest it covers.
 func JSON(t *testing.T, text string, parsed domain.Manifest) []byte {
 	t.Helper()
 	view := manifest{Path: parsed.Path, Dependencies: []dependency{}, PlatformVersions: parsed.PlatformVersions}

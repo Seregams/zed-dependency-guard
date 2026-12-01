@@ -10,8 +10,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// lookedUp publishes diagnostics and refreshes inlay hints once lookups of the version the client has open
-// are stored.
 func (s *Server) lookedUp(ctx context.Context, key string, version int32) {
 	if doc, ok := s.documents.Get(key); ok && doc.Version == version {
 		s.publishFindings(ctx, doc)

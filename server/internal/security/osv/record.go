@@ -12,8 +12,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/httpclient"
 )
 
-// fetchRecords reads records at most maxConcurrentRecordGets at a time. A failed read fails only the packages
-// it belongs to.
 func (s *Source) fetchRecords(ctx context.Context, refs []vulnRef) (map[vulnRef]recordResult, error) {
 	results := make([]recordResult, len(refs))
 	slots := make(chan struct{}, maxConcurrentRecordGets)
@@ -55,8 +53,6 @@ func (s *Source) fetchRecord(ctx context.Context, id string) (record, error) {
 	return rec, nil
 }
 
-// translate keeps the affected entries of pkg without GIT ranges, whose bounds are commits. The severity is
-// the level database_specific states, as GitHub does; CVSS vectors are not scored.
 func translate(rec record, pkg packageRef) domain.Vulnerability {
 	vuln := domain.Vulnerability{
 		ID:               rec.ID,

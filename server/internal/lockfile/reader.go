@@ -14,8 +14,6 @@ func NewReader(parser domain.LockfileParser, installed *cache.Cache[domain.Insta
 	return &Reader{parser: parser, installed: installed}
 }
 
-// Read parses the lock-file at path through the cache, keyed by the path, size and modification time info
-// gives, so an unchanged file is parsed once.
 func (r *Reader) Read(ctx context.Context, path string, info fs.FileInfo) (domain.InstalledPackages, error) {
 	key := fmt.Sprintf(cacheKeyFormat, path, info.Size(), info.ModTime().UnixNano())
 	installed, err := r.installed.GetOrFetch(ctx, key, func(ctx context.Context) (domain.InstalledPackages, error) {

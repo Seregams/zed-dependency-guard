@@ -31,7 +31,6 @@ func (c *Client) statusFailure(resp *http.Response) outcome {
 	}
 }
 
-// statusClass treats a 403 that says the rate limit is used up, as GitHub's does, as a rate limit.
 func statusClass(resp *http.Response) error {
 	exhausted := resp.Header.Get(rateLimitRemainingHeader) == rateLimitExhausted || resp.Header.Get(retryAfterHeader) != ""
 	switch code := resp.StatusCode; {

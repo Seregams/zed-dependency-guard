@@ -39,9 +39,6 @@ func translate(document advisoryDocument) advisory {
 	return found
 }
 
-// withBranchStarts opens a range with only an upper bound at the start of its release line when another range
-// ends in a lower line: php-src writes "< 8.2.35", "< 8.3.36", and read literally the second would cover
-// 8.2.35.
 func withBranchStarts(ranges [][]comparison) [][]comparison {
 	adjusted := make([][]comparison, 0, len(ranges))
 	for _, r := range ranges {
@@ -92,8 +89,6 @@ func severityOf(level string) domain.Severity {
 	return domain.SeverityUnknown
 }
 
-// parseRange reads GitHub's vulnerable version range: comparisons joined by commas, all of which must hold,
-// or hyphen ranges joined by commas, one of which must hold.
 func parseRange(text string) ([][]comparison, error) {
 	parts := strings.Split(text, rangeSeparator)
 	if slices.ContainsFunc(parts, func(part string) bool { return strings.Contains(part, hyphenSeparator) }) {
@@ -126,8 +121,6 @@ func parseRange(text string) ([][]comparison, error) {
 	return [][]comparison{comparisons}, nil
 }
 
-// withRange adds a range as OSV events, the form the rest of the server reads. A single exact version goes to
-// the affected versions.
 func withRange(vuln domain.Vulnerability, comparisons []comparison) domain.Vulnerability {
 	if len(comparisons) == 1 && comparisons[0].operator == operatorExactly {
 		vuln.AffectedVersions = append(slices.Clone(vuln.AffectedVersions), comparisons[0].version)

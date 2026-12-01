@@ -41,8 +41,6 @@ func (c *Client) Send(method string, params any) (int, error) {
 	return id, nil
 }
 
-// WaitResponse reads messages until the response to request id arrives. Messages from the server that
-// arrive meanwhile are kept for WaitRequest and TakeNotifications.
 func (c *Client) WaitResponse(id int) (Message, error) {
 	for {
 		msg, err := c.read()
@@ -69,8 +67,6 @@ func (c *Client) TakeNotifications(method string) []Message {
 	return taken
 }
 
-// WaitRequest reads messages until the server sends a request with this method. Messages that arrive
-// meanwhile are kept, and a matching request that arrived earlier is returned at once.
 func (c *Client) WaitRequest(method string) (Message, error) {
 	if i := slices.IndexFunc(c.received, isRequest(method)); i >= 0 {
 		msg := c.received[i]

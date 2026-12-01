@@ -14,8 +14,6 @@ func NPM() NPMScheme {
 	return NPMScheme{system: semver.NPM}
 }
 
-// Latest allows a pre-release, as npm does, only when the requirement names a pre-release of the same
-// major.minor.patch.
 func (s NPMScheme) Latest(requirement string, versions []string) (domain.LatestVersions, error) {
 	constraint, err := s.system.ParseConstraint(requirement)
 	if err != nil {
@@ -61,16 +59,12 @@ func (s NPMScheme) writtenVersion(requirement string) (*semver.Version, bool) {
 	return version, err == nil
 }
 
-// keepsLine tells whether v is newer than written within npm's caret line: the major version, or the minor
-// one below 1.0.0.
 func keepsLine(written, v *semver.Version) bool {
 	order, diff := written.Difference(v)
 	major, _ := written.Major()
 	return order < 0 && diff != semver.DiffMajor && (major != 0 || diff != semver.DiffMinor)
 }
 
-// aboveAllowed tells whether c lies above every version the requirement allows. An unsatisfiable requirement
-// has nothing to be above.
 func (s NPMScheme) aboveAllowed(constraint *semver.Constraint, c, compatible candidate) bool {
 	if c.version == nil || constraint.MatchVersion(c.version) {
 		return false
@@ -82,8 +76,6 @@ func (s NPMScheme) aboveAllowed(constraint *semver.Constraint, c, compatible can
 	return err == nil && c.version.Compare(lowest) > 0 && !s.leadsToAllowed(constraint, c)
 }
 
-// leadsToAllowed tells whether c is a pre-release of an allowed version, as 2.5.0-beta.1 is for ^2.0.0: npm
-// does not install it, yet it lies inside the range.
 func (s NPMScheme) leadsToAllowed(constraint *semver.Constraint, c candidate) bool {
 	if !c.version.IsPrerelease() {
 		return false

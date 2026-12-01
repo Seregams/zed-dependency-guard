@@ -11,8 +11,6 @@ func (f preemptFunc) Preempt(ctx context.Context, req *jsonrpc2.Request) (any, e
 	return f(ctx, req)
 }
 
-// preempt handles $/cancelRequest as soon as it is read, ahead of the queue of messages handled one at a
-// time.
 func (s *Server) preempt(_ context.Context, req *jsonrpc2.Request) (any, error) {
 	if req.Method != methodCancelRequest {
 		return nil, jsonrpc2.ErrNotHandled

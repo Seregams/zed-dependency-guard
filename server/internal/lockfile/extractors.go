@@ -27,8 +27,6 @@ func readPnpmLock(ctx context.Context, source domain.LockfileSource) ([]install,
 	return extract(ctx, pnpmlock.Extractor{}, domain.LockfileSource{Path: source.Path, Text: pnpmMainDocument(source.Text)})
 }
 
-// pnpmMainDocument keeps the last YAML document: pnpm writes the project's lock-file after a document for the
-// tools it installs itself.
 func pnpmMainDocument(text string) string {
 	for end := len(text); end > 0; {
 		start := strings.LastIndexByte(text[:end-1], '\n') + 1
@@ -40,8 +38,6 @@ func pnpmMainDocument(text string) string {
 	return text
 }
 
-// extract reads a lock-file with an osv-scalibr extractor and turns its panic on unexpected input into an
-// error.
 func extract(ctx context.Context, ex filesystem.Extractor, source domain.LockfileSource) (installs []install, err error) {
 	defer func() {
 		if r := recover(); r != nil {
@@ -66,8 +62,6 @@ func extract(ctx context.Context, ex filesystem.Extractor, source domain.Lockfil
 	return installs, nil
 }
 
-// hasOwnVersion leaves out installs from git, workspaces, links, files and URLs, which carry a commit, a
-// protocol or 0.0.0-use.local instead of a version.
 func hasOwnVersion(p *extractor.Package) bool {
 	fromGit := p.SourceCode != nil && p.SourceCode.Commit != ""
 	return !fromGit && p.Version != yarnLocalVersion && versionStartPattern.MatchString(p.Version)

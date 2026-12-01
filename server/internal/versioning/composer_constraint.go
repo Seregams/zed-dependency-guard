@@ -9,8 +9,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/domain"
 )
 
-// parseComposerConstraint reads a requirement as Composer's VersionParser::parseConstraints does. A branch is
-// an error: only releases are known.
 func parseComposerConstraint(requirement string) (composerConstraint, error) {
 	constraint := composerConstraint{alternatives: [][]comparison{}}
 	parts := []string{}
@@ -30,8 +28,6 @@ func parseComposerConstraint(requirement string) (composerConstraint, error) {
 	return constraint, nil
 }
 
-// splitComposerAnd splits at the commas and spaces Composer reads as AND, keeping ">= 1.0", "1.0 - 2.0" and
-// "1.0.5 as 1.0.0" whole.
 func splitComposerAnd(alternative string) []string {
 	parts := []string{}
 	start := 0
@@ -66,7 +62,6 @@ func splitsAt(before, separator, after string) bool {
 		!strings.HasPrefix(after, "-")
 }
 
-// parseComposerPart reads one part as Composer's VersionParser::parseConstraint does.
 func parseComposerPart(part string) ([]comparison, error) {
 	if match := composerAliasPattern.FindStringSubmatch(part); match != nil {
 		part = match[1]
@@ -104,7 +99,6 @@ func parseComposerPart(part string) ([]comparison, error) {
 	return operatorComparison(part, flag)
 }
 
-// lowerAndUpper builds a tilde or caret range up to the dev releases of the version raised at position.
 func lowerAndUpper(written string, match []string, position int) ([]comparison, error) {
 	if match[5] == "" && match[7] == "" {
 		written += composerDevSuffix
@@ -141,7 +135,6 @@ func wildcardRange(match []string) ([]comparison, error) {
 	return []comparison{{operator: operatorGreaterOrEqual, version: newComposerVersion(lower + composerDevSuffix)}, upperBound}, nil
 }
 
-// hyphenRange admits every version that starts with a partial upper bound; a full one is inclusive.
 func hyphenRange(match []string) ([]comparison, error) {
 	from, err := normalizeComposerVersion(match[1])
 	if err != nil {
@@ -169,8 +162,6 @@ func hyphenRange(match []string) ([]comparison, error) {
 	return []comparison{lower, {operator: operatorLess, version: newComposerVersion(upper + composerDevSuffix)}}, nil
 }
 
-// operatorComparison: as in Composer, < and >= on a version without a stability reach down to its dev
-// releases.
 func operatorComparison(part, flag string) ([]comparison, error) {
 	match := composerComparisonPattern.FindStringSubmatch(part)
 	version, err := normalizeComposerVersion(match[2])
@@ -206,7 +197,6 @@ func caretPosition(numbers []string) int {
 	return 3
 }
 
-// versionAt builds a four-number version as Composer's manipulateVersionString does.
 func versionAt(numbers []string, position, increment int) (string, error) {
 	kept := append([]string{}, numbers[:position]...)
 	last, err := strconv.Atoi(kept[position-1])
@@ -221,8 +211,6 @@ func zeros(n int) []string {
 	return strings.Split(strings.Repeat(composerZero+".", n), ".")[:n]
 }
 
-// admittedStability is the least stable release a requirement admits: an @ flag wins, else a version written
-// with a stability, else stable.
 func admittedStability(parts []string) stability {
 	admitted, flagged := stabilityStable, false
 	for _, part := range parts {
@@ -265,7 +253,6 @@ func (c composerConstraint) matches(v composerVersion) bool {
 	return false
 }
 
-// admits reports whether Composer would install v: it matches and is stable enough.
 func (c composerConstraint) admits(v composerVersion) bool {
 	return stabilityRank[v.stability] <= stabilityRank[c.stability] && c.matches(v)
 }

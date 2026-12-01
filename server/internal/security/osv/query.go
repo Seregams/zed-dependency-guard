@@ -23,7 +23,6 @@ func (s *Source) queryRefs(ctx context.Context, packages []domain.PackageVersion
 	return refs, nil
 }
 
-// queryChunk asks again the queries that got a page token, at most maxBatchPages times.
 func (s *Source) queryChunk(ctx context.Context, packages []domain.PackageVersion) ([][]vulnRef, error) {
 	refs := make([][]vulnRef, len(packages))
 	for i := range refs {

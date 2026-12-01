@@ -34,7 +34,6 @@ func NewRegistry(cfg RegistryConfig) *Registry {
 	}
 }
 
-// FetchMetadata lists the tagged releases from Packagist; the releases of PHP come from php.net.
 func (r *Registry) FetchMetadata(ctx context.Context, pkg domain.Package) (domain.PackageMetadata, error) {
 	found, err := r.releasesOf(ctx, pkg.Name)
 	if err != nil {
@@ -43,7 +42,6 @@ func (r *Registry) FetchMetadata(ctx context.Context, pkg domain.Package) (domai
 	return found.metadata, nil
 }
 
-// FetchDetails comes from the cached document of FetchMetadata. PHP has no Packagist page.
 func (r *Registry) FetchDetails(ctx context.Context, pkg domain.Package) (domain.PackageDetails, error) {
 	found, err := r.releasesOf(ctx, pkg.Name)
 	if err != nil {
@@ -93,8 +91,6 @@ func (r *Registry) download(ctx context.Context, name string) (releases, error) 
 	return readReleases(entries)
 }
 
-// expand restores minified metadata as Composer's MetadataMinifier::expand does: an entry lists only what
-// differs from the one before it, and "__unset" removes a field.
 func expand(entries []releaseEntry) []releaseEntry {
 	expanded := make([]releaseEntry, 0, len(entries))
 	var previous releaseEntry
@@ -121,8 +117,6 @@ func inherit(previous, current json.RawMessage) json.RawMessage {
 	return current
 }
 
-// readReleases takes versions and release times from the entries, newest first, and the description, homepage
-// and abandoned mark from the newest.
 func readReleases(entries []releaseEntry) (releases, error) {
 	found := releases{
 		metadata: domain.PackageMetadata{Versions: []string{}, Deprecated: []string{}, Tags: map[string]string{}},
@@ -156,7 +150,6 @@ func readReleases(entries []releaseEntry) (releases, error) {
 	return found, nil
 }
 
-// withoutPrefix drops the v of tags like v6.4.1, as Composer and OSV do.
 func withoutPrefix(version string) string {
 	if len(version) > 1 && strings.ContainsRune(versionPrefixes, rune(version[0])) && isDigit(version[1]) {
 		return version[1:]

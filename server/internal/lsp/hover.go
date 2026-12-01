@@ -16,8 +16,6 @@ import (
 	"github.com/Seregams/zed-dependency-guard/server/internal/textpos"
 )
 
-// hover describes the dependency under the cursor. A registry package is answered asynchronously, so waiting
-// for its details does not hold up the messages behind it.
 func (s *Server) hover(ctx context.Context, req *jsonrpc2.Request) (any, error) {
 	var params protocol.HoverParams
 	if err := protocol.UnmarshalJSON(req.Params, &params); err != nil {
@@ -58,8 +56,6 @@ func (s *Server) hover(ctx context.Context, req *jsonrpc2.Request) (any, error) 
 	return nil, jsonrpc2.ErrAsyncResponse
 }
 
-// answerHoverWithDetails waits up to hoverDetailsWait for the package details and answers without them when
-// they are late.
 func (s *Server) answerHoverWithDetails(ctx context.Context, id jsonrpc2.ID, key string, facts hoverFacts, hoverRange protocol.Range) {
 	detailsCtx, cancel := context.WithTimeout(ctx, hoverDetailsWait)
 	details, err := s.analyzer.Details(detailsCtx, key, facts.dep)

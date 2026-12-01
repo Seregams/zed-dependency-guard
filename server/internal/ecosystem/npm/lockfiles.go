@@ -25,8 +25,6 @@ func (r *LockfileResolver) LockfileNames() []string {
 	return names
 }
 
-// Resolve takes the lock-file of the package manager the packageManager field names. Without the field, the
-// lock-file of a single manager is chosen, and those of several leave the choice open.
 func (r *LockfileResolver) Resolve(ctx context.Context, manifest domain.Manifest) (domain.Resolution, error) {
 	present, err := presentLockfiles(filepath.Dir(manifest.Path))
 	if err != nil {
