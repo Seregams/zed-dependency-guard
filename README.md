@@ -57,6 +57,8 @@ Requirements:
 
 To update, run `git pull` and `make install`, then click **Rebuild** next to Dependency Guard in `zed: extensions`.
 
+If nothing shows up after installing or rebuilding the extension, open the manifest and run `editor: restart language server` from the command palette: Zed does not always start the server for files that were already open.
+
 ## How it works
 
 A thin Zed extension (Rust → WASM) starts a native language server written in Go. The server parses manifests and lockfiles, checks registries (npm, Packagist) for newer versions and [OSV](https://osv.dev) for known vulnerabilities, and reports results through LSP diagnostics, inlay hints, hover and code actions.
