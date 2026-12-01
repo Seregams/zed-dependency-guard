@@ -1,0 +1,66 @@
+{
+  "path": "/project/composer.json",
+  "dependencies": [
+    {
+      "name": "a/dup",
+      "section": "require",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "a/dup",
+      "requirement": "^2.0",
+      "nameRange": "210..217",
+      "nameText": "\"a/dup\"",
+      "specRange": "219..225",
+      "specText": "\"^2.0\"",
+      "requirementRange": "220..224",
+      "requirementText": "^2.0"
+    },
+    {
+      "name": "A/Case",
+      "section": "require",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "a/case",
+      "requirement": "^2.0",
+      "nameRange": "253..261",
+      "nameText": "\"A/Case\"",
+      "specRange": "263..269",
+      "specText": "\"^2.0\"",
+      "requirementRange": "264..268",
+      "requirementText": "^2.0"
+    },
+    {
+      "name": "PHP",
+      "section": "require",
+      "scope": "prod",
+      "kind": "platform",
+      "ecosystem": "Packagist",
+      "package": "php",
+      "requirement": ">=8.1",
+      "nameRange": "295..300",
+      "nameText": "\"PHP\"",
+      "specRange": "302..309",
+      "specText": "\">=8.1\"",
+      "requirementRange": "303..308",
+      "requirementText": ">=8.1"
+    },
+    {
+      "name": "a/kept",
+      "section": "require",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "a/kept",
+      "requirement": "^3.0",
+      "nameRange": "376..384",
+      "nameText": "\"a/kept\"",
+      "specRange": "386..392",
+      "specText": "\"^3.0\"",
+      "requirementRange": "387..391",
+      "requirementText": "^3.0"
+    }
+  ]
+}
+

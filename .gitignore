@@ -1,0 +1,12 @@
+/server/bin/
+/server/dependency-guard-lsp
+/dist/
+/target/
+/extension.wasm
+/grammars/
+coverage.out
+.DS_Store
+.idea/
+.vscode/
+/CLAUDE.md
+/docs/

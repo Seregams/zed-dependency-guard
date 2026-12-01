@@ -1,0 +1,198 @@
+### Update react to 18.3.1 (latest compatible)
+{
+  "dependencies": {
+    "react": "^18.3.1",
+    "vue": "~3.4.0",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "18.2.0",
+    "lodash-v3": "npm:lodash@^3.0.0",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.4.0"
+  }
+}
+
+### Update react to 19.0.0 (latest stable)
+{
+  "dependencies": {
+    "react": "^19.0.0",
+    "vue": "~3.4.0",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "18.2.0",
+    "lodash-v3": "npm:lodash@^3.0.0",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.4.0"
+  }
+}
+
+### Update vue to 3.5.13 (latest stable)
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "vue": "~3.5.13",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "18.2.0",
+    "lodash-v3": "npm:lodash@^3.0.0",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.4.0"
+  }
+}
+
+### Update lodash to 4.17.21 (latest compatible)
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "vue": "~3.4.0",
+    "lodash": ">= 4.17.21"
+  },
+  "devDependencies": {
+    "react": "18.2.0",
+    "lodash-v3": "npm:lodash@^3.0.0",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.4.0"
+  }
+}
+
+### Update react to 18.3.1 (latest in current major)
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "vue": "~3.4.0",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "18.3.1",
+    "lodash-v3": "npm:lodash@^3.0.0",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.4.0"
+  }
+}
+
+### Update react to 19.0.0 (latest stable)
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "vue": "~3.4.0",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "19.0.0",
+    "lodash-v3": "npm:lodash@^3.0.0",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.4.0"
+  }
+}
+
+### Update lodash-v3 to 3.10.1 (latest compatible)
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "vue": "~3.4.0",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "18.2.0",
+    "lodash-v3": "npm:lodash@^3.10.1",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.4.0"
+  }
+}
+
+### Update lodash-v3 to 4.17.21 (latest stable)
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "vue": "~3.4.0",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "18.2.0",
+    "lodash-v3": "npm:lodash@^4.17.21",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.4.0"
+  }
+}
+
+### Update is-odd to 3.0.0 (latest stable)
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "vue": "~3.4.0",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "18.2.0",
+    "lodash-v3": "npm:lodash@^3.0.0",
+    "is-odd": "^3.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.4.0"
+  }
+}
+
+### Update react to 19.0.0 (latest compatible)
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "vue": "~3.4.0",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "18.2.0",
+    "lodash-v3": "npm:lodash@^3.0.0",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "vue": "v3.4.0"
+  }
+}
+
+### Update vue to 3.5.13 (latest stable)
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "vue": "~3.4.0",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "18.2.0",
+    "lodash-v3": "npm:lodash@^3.0.0",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.5.13"
+  }
+}
+

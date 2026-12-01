@@ -1,0 +1,66 @@
+{
+  "path": "/project/package.json",
+  "dependencies": [
+    {
+      "name": "ascii-escaped",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "ascii-escaped",
+      "requirement": "^2.0.0",
+      "nameRange": "102..122",
+      "nameText": "\"\\u0061scii-escaped\"",
+      "specRange": "124..132",
+      "specText": "\"^2.0.0\"",
+      "requirementRange": "125..131",
+      "requirementText": "^2.0.0"
+    },
+    {
+      "name": "dup",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "dup",
+      "requirement": "^2.0.0",
+      "nameRange": "138..143",
+      "nameText": "\"dup\"",
+      "specRange": "145..153",
+      "specText": "\"^2.0.0\"",
+      "requirementRange": "146..152",
+      "requirementText": "^2.0.0"
+    },
+    {
+      "name": "кириллица",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "кириллица",
+      "requirement": "^1.0.0",
+      "nameRange": "159..179",
+      "nameText": "\"кириллица\"",
+      "specRange": "181..189",
+      "specText": "\"^1.0.0\"",
+      "requirementRange": "182..188",
+      "requirementText": "^1.0.0"
+    },
+    {
+      "name": "new",
+      "section": "optionalDependencies",
+      "scope": "optional",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "new",
+      "requirement": "^2.0.0",
+      "nameRange": "323..328",
+      "nameText": "\"new\"",
+      "specRange": "330..338",
+      "specText": "\"^2.0.0\"",
+      "requirementRange": "331..337",
+      "requirementText": "^2.0.0"
+    }
+  ]
+}
+

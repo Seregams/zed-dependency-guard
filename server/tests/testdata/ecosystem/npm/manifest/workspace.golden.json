@@ -1,0 +1,51 @@
+{
+  "path": "/project/package.json",
+  "dependencies": [
+    {
+      "name": "@app/ui",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "workspace",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "",
+      "nameRange": "26..35",
+      "nameText": "\"@app/ui\"",
+      "specRange": "37..50",
+      "specText": "\"workspace:*\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "@app/core",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "workspace",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "",
+      "nameRange": "56..67",
+      "nameText": "\"@app/core\"",
+      "specRange": "69..87",
+      "specText": "\"workspace:^1.0.0\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "@app/utils",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "workspace",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "",
+      "nameRange": "93..105",
+      "nameText": "\"@app/utils\"",
+      "specRange": "107..127",
+      "specText": "\"workspace:../utils\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    }
+  ]
+}
+

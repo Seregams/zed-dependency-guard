@@ -1,0 +1,32 @@
+{
+  "minified": "composer/2.0",
+  "packages": {
+    "fzaninotto/faker": [
+      {
+        "name": "fzaninotto/faker",
+        "description": "Faker is a PHP library that generates fake data for you.",
+        "homepage": "",
+        "version": "v1.9.2",
+        "version_normalized": "1.9.2.0",
+        "license": [
+          "MIT"
+        ],
+        "time": "2020-12-11T09:56:16+00:00",
+        "require": {
+          "php": "^5.3.3 || ^7.0"
+        },
+        "abandoned": true
+      },
+      {
+        "version": "v1.9.1",
+        "version_normalized": "1.9.1.0",
+        "time": "2019-12-12T13:22:17+00:00"
+      },
+      {
+        "version": "v1.9.0",
+        "version_normalized": "1.9.0.0",
+        "time": "2019-11-14T13:13:06+00:00"
+      }
+    ]
+  }
+}

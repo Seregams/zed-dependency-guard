@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "caret": "^1.2.3",
+    "tilde": "~1.0",
+    "x-range": "1.x",
+    "any": "*",
+    "empty": "",
+    "comparators": ">=1.0.0 <2",
+    "hyphen": "1.0.0 - 2.0.0",
+    "union": "^1 || ^2",
+    "v-prefix": "v2.1.0",
+    "bare-x": "x",
+    "prerelease": "1.0.0-beta.1"
+  }
+}

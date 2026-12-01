@@ -1,0 +1,64 @@
+{
+  "npm/flatmap-stream@0.1.1": {
+    "vulnerabilities": [
+      {
+        "ID": "GHSA-9x64-5r7x-2q53",
+        "Aliases": [],
+        "Summary": "Malicious Package in flatmap-stream",
+        "Severity": "critical",
+        "AffectedRanges": [],
+        "AffectedVersions": [
+          "0.1.1"
+        ],
+        "References": [
+          "https://github.com/dominictarr/event-stream/issues/116",
+          "https://www.npmjs.com/advisories/737"
+        ],
+        "Page": "https://osv.dev/vulnerability/GHSA-9x64-5r7x-2q53"
+      },
+      {
+        "ID": "GHSA-mh6f-8j2x-4483",
+        "Aliases": [],
+        "Summary": "Critical severity vulnerability that affects event-stream and flatmap-stream",
+        "Severity": "critical",
+        "AffectedRanges": [
+          {
+            "Events": [
+              {
+                "Kind": "introduced",
+                "Version": ""
+              }
+            ]
+          }
+        ],
+        "AffectedVersions": [],
+        "References": [
+          "https://github.com/dominictarr/event-stream/issues/116",
+          "https://github.com/advisories/GHSA-mh6f-8j2x-4483",
+          "https://github.com/dominictarr/event-stream"
+        ],
+        "Page": "https://osv.dev/vulnerability/GHSA-mh6f-8j2x-4483"
+      },
+      {
+        "ID": "MAL-2025-20690",
+        "Aliases": [],
+        "Summary": "Malicious code in flatmap-stream (npm)",
+        "Severity": "unknown",
+        "AffectedRanges": [
+          {
+            "Events": [
+              {
+                "Kind": "introduced",
+                "Version": ""
+              }
+            ]
+          }
+        ],
+        "AffectedVersions": [],
+        "References": [],
+        "Page": "https://osv.dev/vulnerability/MAL-2025-20690"
+      }
+    ]
+  }
+}
+

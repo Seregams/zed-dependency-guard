@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "file-dep": "file:../lib",
+    "link-dep": "link:../linked",
+    "portal-dep": "portal:../portal",
+    "relative": "./local",
+    "parent": "../sibling",
+    "absolute": "/opt/pkg",
+    "home": "~/pkg"
+  }
+}

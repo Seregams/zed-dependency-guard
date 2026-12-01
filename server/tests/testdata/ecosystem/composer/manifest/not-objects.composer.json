@@ -1,0 +1,4 @@
+{
+  "require": "symfony/console",
+  "require-dev": ["phpunit/phpunit"]
+}

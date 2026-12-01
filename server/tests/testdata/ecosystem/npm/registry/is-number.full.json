@@ -1,0 +1,349 @@
+{
+  "_id": "is-number",
+  "_rev": "43-3fe877efbeead423ee53a12d5ca44395",
+  "name": "is-number",
+  "description": "Returns true if a number or string value is a finite number. Useful for regex matches, parsing, user input, etc.",
+  "dist-tags": {
+    "latest": "7.0.0"
+  },
+  "versions": {
+    "0.1.0": {
+      "name": "is-number",
+      "description": "Is the value a number?",
+      "version": "0.1.0",
+      "homepage": "https://github.com/jonschlinkert/is-number",
+      "author": {
+        "name": "Jon Schlinkert",
+        "url": "https://github.com/jonschlinkert"
+      },
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/jonschlinkert/is-number.git"
+      },
+      "bugs": {
+        "url": "https://github.com/jonschlinkert/is-number/issues"
+      },
+      "licenses": [
+        {
+          "type": "MIT",
+          "url": "https://github.com/jonschlinkert/is-number/blob/master/LICENSE-MIT"
+        }
+      ],
+      "main": "index.js",
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "scripts": {
+        "test": "mocha -R spec"
+      },
+      "devDependencies": {
+        "verb-tag-jscomments": ">= 0.2.0",
+        "verb": ">= 0.2.6",
+        "mocha": "*"
+      },
+      "keywords": [
+        "docs",
+        "documentation",
+        "generate",
+        "generator",
+        "markdown",
+        "templates",
+        "verb"
+      ],
+      "_id": "is-number@0.1.0",
+      "_shasum": "4407a37aec259352affb5548886744ba4903f8bd",
+      "_from": ".",
+      "_npmVersion": "1.4.9",
+      "dist": {
+        "shasum": "4407a37aec259352affb5548886744ba4903f8bd",
+        "tarball": "https://registry.npmjs.org/is-number/-/is-number-0.1.0.tgz",
+        "integrity": "sha512-WWl3iAruYOePW5iMf0IMcPiTsOTOu/FFsPyfx/ywixw7VmN6dI3/8/rgo4pdN6kVVjC5ByZ0Zk8xHLGEUSCdYA=="
+      },
+      "directories": {}
+    },
+    "6.0.0": {
+      "name": "is-number",
+      "description": "Returns true if the value is a number. comprehensive tests.",
+      "version": "6.0.0",
+      "homepage": "https://github.com/jonschlinkert/is-number",
+      "author": {
+        "name": "Jon Schlinkert",
+        "url": "https://github.com/jonschlinkert"
+      },
+      "contributors": [
+        {
+          "name": "Jon Schlinkert",
+          "url": "http://twitter.com/jonschlinkert"
+        },
+        {
+          "name": "Olsten Larck",
+          "url": "https://i.am.charlike.online"
+        },
+        {
+          "name": "Rouven We\u00dfling",
+          "url": "www.rouvenwessling.de"
+        }
+      ],
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jonschlinkert/is-number.git"
+      },
+      "bugs": {
+        "url": "https://github.com/jonschlinkert/is-number/issues"
+      },
+      "license": "MIT",
+      "files": [
+        "index.js"
+      ],
+      "main": "index.js",
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "scripts": {
+        "test": "mocha"
+      },
+      "devDependencies": {
+        "benchmarked": "^2.0.0",
+        "chalk": "^2.1.0",
+        "gulp-format-md": "^1.0.0",
+        "mocha": "^3.0.1"
+      },
+      "keywords": [
+        "check",
+        "coerce",
+        "coercion",
+        "integer",
+        "is",
+        "is-nan",
+        "is-num",
+        "is-number",
+        "istype",
+        "kind",
+        "math",
+        "nan",
+        "num",
+        "number",
+        "numeric",
+        "test",
+        "type",
+        "typeof",
+        "value"
+      ],
+      "verb": {
+        "toc": false,
+        "layout": "default",
+        "tasks": [
+          "readme"
+        ],
+        "related": {
+          "list": [
+            "isobject",
+            "is-plain-object",
+            "is-primitive",
+            "kind-of"
+          ]
+        },
+        "plugins": [
+          "gulp-format-md"
+        ],
+        "lint": {
+          "reflinks": true
+        }
+      },
+      "gitHead": "b0953635829711e7dceec0eaa92bc56521a546eb",
+      "_id": "is-number@6.0.0",
+      "_npmVersion": "5.8.0",
+      "_nodeVersion": "9.9.0",
+      "dist": {
+        "integrity": "sha512-Wu1VHeILBK8KAWJUAiSZQX94GmOE45Rg6/538fKwiloUu21KncEkYGPqob2oSZ5mUT73vLGrHQjKw3KMPwfDzg==",
+        "shasum": "e6d15ad31fc262887cccf217ae5f9316f81b1995",
+        "tarball": "https://registry.npmjs.org/is-number/-/is-number-6.0.0.tgz",
+        "fileCount": 4,
+        "unpackedSize": 8960
+      },
+      "directories": {},
+      "_npmOperationalInternal": {
+        "host": "s3://npm-registry-packages",
+        "tmp": "tmp/is-number_6.0.0_1522515759840_0.005598684369539919"
+      },
+      "_hasShrinkwrap": false
+    },
+    "7.0.0": {
+      "name": "is-number",
+      "description": "Returns true if a number or string value is a finite number. Useful for regex matches, parsing, user input, etc.",
+      "version": "7.0.0",
+      "homepage": "https://github.com/jonschlinkert/is-number",
+      "author": {
+        "name": "Jon Schlinkert",
+        "url": "https://github.com/jonschlinkert"
+      },
+      "contributors": [
+        {
+          "name": "Jon Schlinkert",
+          "url": "http://twitter.com/jonschlinkert"
+        },
+        {
+          "name": "Olsten Larck",
+          "url": "https://i.am.charlike.online"
+        },
+        {
+          "name": "Rouven We\u00dfling",
+          "url": "www.rouvenwessling.de"
+        }
+      ],
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jonschlinkert/is-number.git"
+      },
+      "bugs": {
+        "url": "https://github.com/jonschlinkert/is-number/issues"
+      },
+      "license": "MIT",
+      "files": [
+        "index.js"
+      ],
+      "main": "index.js",
+      "engines": {
+        "node": ">=0.12.0"
+      },
+      "scripts": {
+        "test": "mocha"
+      },
+      "devDependencies": {
+        "ansi": "^0.3.1",
+        "benchmark": "^2.1.4",
+        "gulp-format-md": "^1.0.0",
+        "mocha": "^3.5.3"
+      },
+      "keywords": [
+        "cast",
+        "check",
+        "coerce",
+        "coercion",
+        "finite",
+        "integer",
+        "is",
+        "isnan",
+        "is-nan",
+        "is-num",
+        "is-number",
+        "isnumber",
+        "isfinite",
+        "istype",
+        "kind",
+        "math",
+        "nan",
+        "num",
+        "number",
+        "numeric",
+        "parseFloat",
+        "parseInt",
+        "test",
+        "type",
+        "typeof",
+        "value"
+      ],
+      "verb": {
+        "toc": false,
+        "layout": "default",
+        "tasks": [
+          "readme"
+        ],
+        "related": {
+          "list": [
+            "is-plain-object",
+            "is-primitive",
+            "isobject",
+            "kind-of"
+          ]
+        },
+        "plugins": [
+          "gulp-format-md"
+        ],
+        "lint": {
+          "reflinks": true
+        }
+      },
+      "gitHead": "98e8ff1da1a89f93d1397a24d7413ed15421c139",
+      "_id": "is-number@7.0.0",
+      "_npmVersion": "6.1.0",
+      "_nodeVersion": "10.0.0",
+      "dist": {
+        "integrity": "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==",
+        "shasum": "7535345b896734d5f80c4d06c50955527a14f12b",
+        "tarball": "https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz",
+        "fileCount": 4,
+        "unpackedSize": 9615
+      },
+      "directories": {},
+      "_npmOperationalInternal": {
+        "host": "s3://npm-registry-packages",
+        "tmp": "tmp/is-number_7.0.0_1530716938183_0.28831183290614004"
+      },
+      "_hasShrinkwrap": false
+    }
+  },
+  "time": {
+    "modified": "2023-05-26T16:12:33.057Z",
+    "created": "2014-09-22T01:58:51.592Z",
+    "0.1.0": "2014-09-22T01:58:51.592Z",
+    "6.0.0": "2018-03-31T17:02:39.953Z",
+    "7.0.0": "2018-07-04T15:08:58.238Z"
+  },
+  "homepage": "https://github.com/jonschlinkert/is-number",
+  "keywords": [
+    "cast",
+    "check",
+    "coerce",
+    "coercion",
+    "finite",
+    "integer",
+    "is",
+    "isnan",
+    "is-nan",
+    "is-num",
+    "is-number",
+    "isnumber",
+    "isfinite",
+    "istype",
+    "kind",
+    "math",
+    "nan",
+    "num",
+    "number",
+    "numeric",
+    "parseFloat",
+    "parseInt",
+    "test",
+    "type",
+    "typeof",
+    "value"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jonschlinkert/is-number.git"
+  },
+  "author": {
+    "name": "Jon Schlinkert",
+    "url": "https://github.com/jonschlinkert"
+  },
+  "bugs": {
+    "url": "https://github.com/jonschlinkert/is-number/issues"
+  },
+  "readmeFilename": "README.md",
+  "license": "MIT",
+  "contributors": [
+    {
+      "name": "Jon Schlinkert",
+      "url": "http://twitter.com/jonschlinkert"
+    },
+    {
+      "name": "Olsten Larck",
+      "url": "https://i.am.charlike.online"
+    },
+    {
+      "name": "Rouven We\u00dfling",
+      "url": "www.rouvenwessling.de"
+    }
+  ]
+}

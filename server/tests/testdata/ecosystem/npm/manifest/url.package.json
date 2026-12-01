@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "tarball": "https://registry.example.com/pkg/-/pkg-1.0.0.tgz",
+    "plain-http": "http://example.com/pkg.tar.gz"
+  }
+}

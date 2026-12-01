@@ -1,0 +1,48 @@
+{
+  "minified": "composer/2.0",
+  "packages": {
+    "swiftmailer/swiftmailer": [
+      {
+        "name": "swiftmailer/swiftmailer",
+        "description": "Swiftmailer, free feature-rich PHP mailer",
+        "homepage": "https://swiftmailer.symfony.com",
+        "version": "v6.3.0",
+        "version_normalized": "6.3.0.0",
+        "license": [
+          "MIT"
+        ],
+        "time": "2021-10-18T15:26:12+00:00",
+        "require": {
+          "php": ">=7.0.0",
+          "egulias/email-validator": "^2.0|^3.1",
+          "symfony/polyfill-iconv": "^1.0",
+          "symfony/polyfill-mbstring": "^1.0",
+          "symfony/polyfill-intl-idn": "^1.10"
+        },
+        "abandoned": "symfony/mailer"
+      },
+      {
+        "version": "v6.2.7",
+        "version_normalized": "6.2.7.0",
+        "time": "2021-03-09T12:30:35+00:00"
+      },
+      {
+        "version": "v6.2.6",
+        "version_normalized": "6.2.6.0",
+        "time": "2021-03-05T12:08:49+00:00",
+        "require": {
+          "php": ">=7.0.0",
+          "egulias/email-validator": "^2.0",
+          "symfony/polyfill-iconv": "^1.0",
+          "symfony/polyfill-mbstring": "^1.0",
+          "symfony/polyfill-intl-idn": "^1.10"
+        }
+      },
+      {
+        "version": "v6.2.5",
+        "version_normalized": "6.2.5.0",
+        "time": "2021-01-12T09:35:59+00:00"
+      }
+    ]
+  }
+}

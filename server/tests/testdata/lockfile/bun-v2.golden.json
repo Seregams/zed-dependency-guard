@@ -1,0 +1,70 @@
+{
+  "all": [
+    {
+      "ecosystem": "npm",
+      "name": "@sindresorhus/is",
+      "version": "4.6.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ansi-styles",
+      "version": "3.2.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "chalk",
+      "version": "2.4.2"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "color-convert",
+      "version": "1.9.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "color-name",
+      "version": "1.1.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "debug",
+      "version": "4.4.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "escape-string-regexp",
+      "version": "1.0.5"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "has-flag",
+      "version": "3.0.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "has-flag",
+      "version": "4.0.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ms",
+      "version": "2.0.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ms",
+      "version": "2.1.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "supports-color",
+      "version": "5.5.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "supports-color",
+      "version": "7.2.0"
+    }
+  ],
+  "topLevel": []
+}

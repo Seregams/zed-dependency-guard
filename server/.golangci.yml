@@ -1,0 +1,209 @@
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - depguard
+    - errorlint
+    - forbidigo
+    - gocritic
+    - misspell
+    - nilerr
+    - noctx
+    - revive
+    - unconvert
+    - unparam
+    - wrapcheck
+  settings:
+    depguard:
+      rules:
+        domain-stdlib-only:
+          list-mode: strict
+          files:
+            - "**/internal/domain/**"
+          allow:
+            - $gostd
+        text-utilities-stdlib-only:
+          list-mode: strict
+          files:
+            - "**/internal/textpos/**"
+            - "**/internal/jsonpos/**"
+          allow:
+            - $gostd
+        config-stdlib-only:
+          list-mode: strict
+          files:
+            - "**/internal/config/**"
+          allow:
+            - $gostd
+        analysis-document-domain-only:
+          list-mode: strict
+          files:
+            - "**/internal/analysis/**"
+            - "**/internal/document/**"
+          allow:
+            - $gostd
+            - github.com/Seregams/zed-dependency-guard/server/internal/domain
+        cache-stdlib-singleflight-and-domain-only:
+          list-mode: strict
+          files:
+            - "**/internal/cache/**"
+          allow:
+            - $gostd
+            - golang.org/x/sync/singleflight
+            - github.com/Seregams/zed-dependency-guard/server/internal/domain
+        httpclient-stdlib-and-domain-only:
+          list-mode: strict
+          files:
+            - "**/internal/httpclient/**"
+          allow:
+            - $gostd
+            - github.com/Seregams/zed-dependency-guard/server/internal/domain
+        versioning-domain-and-semver-only:
+          list-mode: strict
+          files:
+            - "**/internal/versioning/**"
+          allow:
+            - $gostd
+            - github.com/Seregams/zed-dependency-guard/server/internal/domain
+            - deps.dev/util/semver
+        lockfile-domain-cache-and-scalibr-only:
+          list-mode: strict
+          files:
+            - "**/internal/lockfile/**"
+          allow:
+            - $gostd
+            - github.com/Seregams/zed-dependency-guard/server/internal/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/cache
+            - github.com/google/osv-scalibr
+        osv-domain-cache-httpclient-only:
+          list-mode: strict
+          files:
+            - "**/internal/security/osv/**"
+          allow:
+            - $gostd
+            - github.com/Seregams/zed-dependency-guard/server/internal/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/cache
+            - github.com/Seregams/zed-dependency-guard/server/internal/httpclient
+        ghsa-domain-cache-httpclient-only:
+          list-mode: strict
+          files:
+            - "**/internal/security/ghsa/**"
+          allow:
+            - $gostd
+            - github.com/Seregams/zed-dependency-guard/server/internal/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/cache
+            - github.com/Seregams/zed-dependency-guard/server/internal/httpclient
+        core-without-ecosystems:
+          files:
+            - "**/internal/domain/**"
+            - "**/internal/analysis/**"
+            - "**/internal/document/**"
+            - "**/internal/lsp/**"
+          deny:
+            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/ecosystem
+              desc: ядро работает с экосистемами только через порты из internal/domain
+        ecosystems-allowed:
+          list-mode: strict
+          files:
+            - "**/internal/ecosystem/**"
+          allow:
+            - $gostd
+            - github.com/Seregams/zed-dependency-guard/server/internal/domain
+            - github.com/Seregams/zed-dependency-guard/server/internal/jsonpos
+            - github.com/Seregams/zed-dependency-guard/server/internal/versioning
+            - github.com/Seregams/zed-dependency-guard/server/internal/lockfile
+            - github.com/Seregams/zed-dependency-guard/server/internal/cache
+            - github.com/Seregams/zed-dependency-guard/server/internal/httpclient
+        npm-isolated:
+          files:
+            - "**/internal/ecosystem/npm/**"
+          deny:
+            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/ecosystem/composer
+              desc: экосистемы не зависят друг от друга
+        composer-isolated:
+          files:
+            - "**/internal/ecosystem/composer/**"
+          deny:
+            - pkg: github.com/Seregams/zed-dependency-guard/server/internal/ecosystem/npm
+              desc: экосистемы не зависят друг от друга
+        scalibr-behind-adapter:
+          files:
+            - $all
+            - "!**/internal/lockfile/**"
+          deny:
+            - pkg: github.com/google/osv-scalibr
+              desc: osv-scalibr используется только в internal/lockfile
+        semver-behind-adapter:
+          files:
+            - $all
+            - "!**/internal/versioning/**"
+          deny:
+            - pkg: deps.dev
+              desc: deps.dev используется только в internal/versioning
+        lsp-library-behind-adapter:
+          files:
+            - $all
+            - "!**/internal/lsp/**"
+          deny:
+            - pkg: typefox.dev/lsp
+              desc: LSP-библиотека используется только в internal/lsp
+            - pkg: golang.org/x/exp/jsonrpc2
+              desc: LSP-библиотека используется только в internal/lsp
+        osv-behind-adapter:
+          files:
+            - $all
+            - "!**/internal/security/osv/**"
+          deny:
+            - pkg: osv.dev
+              desc: osv.dev используется только в internal/security/osv
+    forbidigo:
+      forbid:
+        - pattern: ^fmt\.Print.*$
+          msg: stdout занят протоколом LSP — логируем через slog в stderr
+        - pattern: ^print(ln)?$
+          msg: stdout занят протоколом LSP — логируем через slog в stderr
+    revive:
+      rules:
+        - name: blank-imports
+        - name: context-as-argument
+        - name: context-keys-type
+        - name: dot-imports
+        - name: empty-block
+        - name: error-naming
+        - name: error-return
+        - name: error-strings
+        - name: errorf
+        - name: increment-decrement
+        - name: indent-error-flow
+        - name: range
+        - name: receiver-naming
+        - name: redefines-builtin-id
+        - name: superfluous-else
+        - name: time-naming
+        - name: unexported-return
+        - name: unreachable-code
+        - name: unused-parameter
+        - name: var-declaration
+        - name: var-naming
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      - path: cmd/
+        linters:
+          - forbidigo
+      - path: tests/
+        linters:
+          - wrapcheck
+          - unparam
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/Seregams/zed-dependency-guard

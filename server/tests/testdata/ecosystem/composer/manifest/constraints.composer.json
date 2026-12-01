@@ -1,0 +1,23 @@
+{
+  "require": {
+    "a/caret": "^1.2",
+    "a/tilde": "~1.2.3",
+    "a/wildcard": "1.0.*",
+    "a/any": "*",
+    "a/exact": "1.0.0",
+    "a/v-prefix": "v2.1.0",
+    "a/range": ">=1.0 <2.0",
+    "a/and-comma": ">=1.0,<2.0",
+    "a/or": "^1.0 || ^2.0",
+    "a/or-single": "^1.0 | ^2.0",
+    "a/hyphen": "1.0 - 2.0",
+    "a/branch": "dev-main",
+    "a/branch-alias": "2.x-dev",
+    "a/stability": "^1.0@beta",
+    "a/stability-only": "@dev",
+    "a/alias": "dev-main as 1.0.x-dev",
+    "a/self": "self.version",
+    "a/empty": "",
+    "a/spaced": " ^1.0 "
+  }
+}

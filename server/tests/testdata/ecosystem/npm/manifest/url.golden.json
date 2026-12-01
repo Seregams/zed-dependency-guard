@@ -1,0 +1,36 @@
+{
+  "path": "/project/package.json",
+  "dependencies": [
+    {
+      "name": "tarball",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "url",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "",
+      "nameRange": "26..35",
+      "nameText": "\"tarball\"",
+      "specRange": "37..87",
+      "specText": "\"https://registry.example.com/pkg/-/pkg-1.0.0.tgz\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "plain-http",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "url",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "",
+      "nameRange": "93..105",
+      "nameText": "\"plain-http\"",
+      "specRange": "107..138",
+      "specText": "\"http://example.com/pkg.tar.gz\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    }
+  ]
+}
+

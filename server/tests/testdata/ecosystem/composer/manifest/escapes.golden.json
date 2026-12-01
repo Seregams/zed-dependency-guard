@@ -1,0 +1,96 @@
+{
+  "path": "/project/composer.json",
+  "dependencies": [
+    {
+      "name": "a/escaped",
+      "section": "require",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "a/escaped",
+      "requirement": "^1.0",
+      "nameRange": "21..32",
+      "nameText": "\"a/escaped\"",
+      "specRange": "34..45",
+      "specText": "\"\\u005e1.0\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "a/slash",
+      "section": "require",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "a/slash",
+      "requirement": "^2.0",
+      "nameRange": "51..61",
+      "nameText": "\"a\\/slash\"",
+      "specRange": "63..69",
+      "specText": "\"^2.0\"",
+      "requirementRange": "64..68",
+      "requirementText": "^2.0"
+    },
+    {
+      "name": "php",
+      "section": "require",
+      "scope": "prod",
+      "kind": "platform",
+      "ecosystem": "Packagist",
+      "package": "php",
+      "requirement": ">=8.1",
+      "nameRange": "75..85",
+      "nameText": "\"ph\\u0070\"",
+      "specRange": "87..94",
+      "specText": "\">=8.1\"",
+      "requirementRange": "88..93",
+      "requirementText": ">=8.1"
+    },
+    {
+      "name": "ext-intl",
+      "section": "require",
+      "scope": "prod",
+      "kind": "platform",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "*",
+      "nameRange": "100..110",
+      "nameText": "\"ext-intl\"",
+      "specRange": "112..120",
+      "specText": "\"\\u002a\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "a/plain",
+      "section": "require",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "a/plain",
+      "requirement": "~3.1",
+      "nameRange": "126..135",
+      "nameText": "\"a/plain\"",
+      "specRange": "137..143",
+      "specText": "\"~3.1\"",
+      "requirementRange": "138..142",
+      "requirementText": "~3.1"
+    },
+    {
+      "name": "a/кириллица",
+      "section": "require",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "a/кириллица",
+      "requirement": "^1.0",
+      "nameRange": "149..171",
+      "nameText": "\"a/кириллица\"",
+      "specRange": "173..179",
+      "specText": "\"^1.0\"",
+      "requirementRange": "174..178",
+      "requirementText": "^1.0"
+    }
+  ]
+}
+

@@ -1,0 +1,19 @@
+{
+  "require": {
+    "php-http/client-common": "^2.7",
+    "phpunit/phpunit": "^10.5",
+    "composer/composer": "^2.7",
+    "ext-foo/bar": "^1.0",
+    "Symfony/Console": "^6.4",
+    "symfony\/yaml": "^6.4",
+    "php-foo": "^1.0",
+    "ext-": "*",
+    "ext-json-": "*",
+    "composer-api": "*",
+    "monolog": "^3.0",
+    "a/b/c": "^1.0",
+    "/monolog": "^1.0",
+    "monolog/": "^1.0",
+    "acme/my lib": "^1.0"
+  }
+}

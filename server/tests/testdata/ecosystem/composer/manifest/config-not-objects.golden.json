@@ -1,0 +1,21 @@
+{
+  "path": "/project/composer.json",
+  "dependencies": [
+    {
+      "name": "php",
+      "section": "require",
+      "scope": "prod",
+      "kind": "platform",
+      "ecosystem": "Packagist",
+      "package": "php",
+      "requirement": "^8.2",
+      "nameRange": "21..26",
+      "nameText": "\"php\"",
+      "specRange": "28..34",
+      "specText": "\"^8.2\"",
+      "requirementRange": "29..33",
+      "requirementText": "^8.2"
+    }
+  ]
+}
+

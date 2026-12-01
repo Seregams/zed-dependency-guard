@@ -1,0 +1,55 @@
+version: 2
+
+project_name: dependency-guard-lsp
+
+builds:
+  - id: dependency-guard-lsp
+    dir: server
+    main: ./cmd/dependency-guard-lsp
+    binary: dependency-guard-lsp
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: dependency-guard-lsp
+    ids:
+      - dependency-guard-lsp
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    builds_info:
+      mtime: "{{ .CommitDate }}"
+    files:
+      - src: LICENSE
+        info:
+          mtime: "{{ .CommitDate }}"
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+changelog:
+  disable: true
+
+release:
+  github:
+    owner: Seregams
+    name: zed-dependency-guard
+  draft: true
+  prerelease: auto

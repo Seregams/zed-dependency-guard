@@ -1,0 +1,11 @@
+id = "dependency-guard-lsp"
+name = "Dependency Guard"
+version = "0.0.1"
+schema_version = 1
+authors = ["Seregams"]
+description = "Outdated dependencies and known vulnerabilities inline in package.json and composer.json."
+repository = "https://github.com/Seregams/zed-dependency-guard"
+
+[language_servers.dependency-guard]
+name = "Dependency Guard"
+languages = ["JSON"]

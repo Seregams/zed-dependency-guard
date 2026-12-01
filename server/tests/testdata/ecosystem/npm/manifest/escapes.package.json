@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "escaped": "\u005e18.2.0",
+    "escaped-alias": "npm:react@^18\u002e2.0",
+    "spaced": " ^1.0.0 ",
+    "plain": "~2.1.0"
+  }
+}

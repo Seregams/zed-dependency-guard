@@ -1,0 +1,79 @@
+{
+  "name": "@sindresorhus/slugify",
+  "dist-tags": {
+    "latest": "3.0.1"
+  },
+  "versions": {
+    "2.2.1": {
+      "name": "@sindresorhus/slugify",
+      "version": "2.2.1",
+      "dependencies": {
+        "escape-string-regexp": "^5.0.0",
+        "@sindresorhus/transliterate": "^1.0.0"
+      },
+      "devDependencies": {
+        "xo": "^0.38.2",
+        "ava": "^3.15.0",
+        "tsd": "^0.14.0"
+      },
+      "dist": {
+        "shasum": "fa2e2e25d6e1e74a2eeb5e2c37f5ccc516ed2c4b",
+        "tarball": "https://registry.npmjs.org/@sindresorhus/slugify/-/slugify-2.2.1.tgz",
+        "fileCount": 6,
+        "integrity": "sha512-MkngSCRZ8JdSOCHRaYd+D01XhvU3Hjy6MGl06zhOk614hp9EOAp5gIkBeQg7wtmxpitU6eAL4kdiRMcJa2dlrw==",
+        "unpackedSize": 15304
+      },
+      "engines": {
+        "node": ">=12"
+      },
+      "funding": "https://github.com/sponsors/sindresorhus"
+    },
+    "3.0.0": {
+      "name": "@sindresorhus/slugify",
+      "version": "3.0.0",
+      "dependencies": {
+        "escape-string-regexp": "^5.0.0",
+        "@sindresorhus/transliterate": "^2.0.0"
+      },
+      "devDependencies": {
+        "xo": "^1.2.2",
+        "ava": "^6.4.1"
+      },
+      "dist": {
+        "shasum": "7b3c9bb8a5454923ef693c272141a46a6a29e62d",
+        "tarball": "https://registry.npmjs.org/@sindresorhus/slugify/-/slugify-3.0.0.tgz",
+        "fileCount": 6,
+        "integrity": "sha512-SCrKh1zS96q+CuH5GumHcyQEVPsM4Ve8oE0E6tw7AAhGq50K8ojbTUOQnX/j9Mhcv/AXiIsbCfquovyGOo5fGw==",
+        "unpackedSize": 17685
+      },
+      "engines": {
+        "node": ">=20"
+      },
+      "funding": "https://github.com/sponsors/sindresorhus"
+    },
+    "3.0.1": {
+      "name": "@sindresorhus/slugify",
+      "version": "3.0.1",
+      "dependencies": {
+        "escape-string-regexp": "^5.0.0",
+        "@sindresorhus/transliterate": "^2.0.0"
+      },
+      "devDependencies": {
+        "xo": "^1.2.2",
+        "ava": "^6.4.1"
+      },
+      "dist": {
+        "shasum": "3a9db5dba6696b2351bb3ff2d16fccf696a849c1",
+        "tarball": "https://registry.npmjs.org/@sindresorhus/slugify/-/slugify-3.0.1.tgz",
+        "fileCount": 6,
+        "integrity": "sha512-N1oPvN6sytRKZCskv0L+vSyvnUYi9JplPXZ90lT6EBsijjHrUdoXttb0Lna6pw1TWMe8vlajQnLDtU9KYHqtDg==",
+        "unpackedSize": 19168
+      },
+      "engines": {
+        "node": ">=20"
+      },
+      "funding": "https://github.com/sponsors/sindresorhus"
+    }
+  },
+  "modified": "2026-09-01T11:53:13.620Z"
+}

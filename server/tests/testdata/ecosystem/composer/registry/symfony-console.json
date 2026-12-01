@@ -1,0 +1,183 @@
+{
+  "minified": "composer/2.0",
+  "packages": {
+    "symfony/console": [
+      {
+        "name": "symfony/console",
+        "description": "Eases the creation of beautiful and testable command line interfaces",
+        "homepage": "https://symfony.com",
+        "version": "v8.2.0-BETA1",
+        "version_normalized": "8.2.0.0-beta1",
+        "license": [
+          "MIT"
+        ],
+        "time": "2026-11-04T07:07:40+00:00",
+        "require": {
+          "php": ">=8.4.1",
+          "symfony/deprecation-contracts": "^2.5|^3",
+          "symfony/polyfill-mbstring": "^1.0",
+          "symfony/polyfill-php85": "^1.32",
+          "symfony/service-contracts": "^2.5|^3",
+          "symfony/string": "^7.4.6|^8.0.6"
+        }
+      },
+      {
+        "version": "v8.1.11",
+        "version_normalized": "8.1.11.0",
+        "time": "2026-11-04T07:07:11+00:00"
+      },
+      {
+        "version": "v8.1.10",
+        "version_normalized": "8.1.10.0",
+        "time": "2026-10-28T11:16:19+00:00"
+      },
+      {
+        "version": "v8.1.9",
+        "version_normalized": "8.1.9.0",
+        "time": "2026-10-12T19:11:16+00:00"
+      },
+      {
+        "version": "v8.1.8",
+        "version_normalized": "8.1.8.0",
+        "time": "2026-09-18T16:00:27+00:00"
+      },
+      {
+        "version": "v8.1.7",
+        "version_normalized": "8.1.7.0",
+        "time": "2026-09-13T10:55:57+00:00"
+      },
+      {
+        "version": "v8.1.6",
+        "version_normalized": "8.1.6.0",
+        "time": "2026-08-25T14:18:42+00:00"
+      },
+      {
+        "version": "v8.1.5",
+        "version_normalized": "8.1.5.0",
+        "time": "2026-08-21T14:29:57+00:00"
+      },
+      {
+        "version": "v8.1.4",
+        "version_normalized": "8.1.4.0",
+        "time": "2026-07-31T12:43:13+00:00"
+      },
+      {
+        "version": "v8.1.2",
+        "version_normalized": "8.1.2.0",
+        "time": "2026-07-27T13:58:19+00:00"
+      },
+      {
+        "version": "v8.1.1",
+        "version_normalized": "8.1.1.0",
+        "time": "2026-06-16T12:55:20+00:00"
+      },
+      {
+        "version": "v8.1.0",
+        "version_normalized": "8.1.0.0",
+        "time": "2026-05-29T05:06:50+00:00"
+      },
+      {
+        "version": "v8.1.0-RC1",
+        "version_normalized": "8.1.0.0-RC1",
+        "time": "2026-05-24T08:59:22+00:00"
+      },
+      {
+        "version": "v8.1.0-BETA3",
+        "version_normalized": "8.1.0.0-beta3",
+        "time": "2026-05-19T20:20:07+00:00"
+      },
+      {
+        "version": "v8.1.0-BETA2",
+        "version_normalized": "8.1.0.0-beta2",
+        "time": "2026-05-13T12:23:03+00:00"
+      },
+      {
+        "version": "v8.1.0-BETA1",
+        "version_normalized": "8.1.0.0-beta1",
+        "time": "2026-05-05T15:33:14+00:00",
+        "require": {
+          "php": ">=8.4.1",
+          "symfony/deprecation-contracts": "^2.5|^3",
+          "symfony/polyfill-mbstring": "^1.0",
+          "symfony/service-contracts": "^2.5|^3",
+          "symfony/string": "^7.4.6|^8.0.6"
+        }
+      },
+      {
+        "version": "v8.0.15",
+        "version_normalized": "8.0.15.0",
+        "time": "2026-07-27T13:52:45+00:00",
+        "require": {
+          "php": ">=8.4",
+          "symfony/polyfill-mbstring": "^1.0",
+          "symfony/service-contracts": "^2.5|^3",
+          "symfony/string": "^7.4|^8.0"
+        }
+      },
+      {
+        "version": "v8.0.14",
+        "version_normalized": "8.0.14.0",
+        "time": "2026-06-16T12:45:11+00:00"
+      },
+      {
+        "version": "v8.0.13",
+        "version_normalized": "8.0.13.0",
+        "time": "2026-05-24T08:59:15+00:00"
+      },
+      {
+        "version": "v8.0.11",
+        "version_normalized": "8.0.11.0",
+        "time": "2026-05-13T12:07:53+00:00"
+      },
+      {
+        "version": "v8.0.9",
+        "version_normalized": "8.0.9.0",
+        "time": "2026-04-29T15:02:55+00:00"
+      },
+      {
+        "version": "v8.0.8",
+        "version_normalized": "8.0.8.0",
+        "time": "2026-03-30T15:14:47+00:00"
+      },
+      {
+        "version": "v8.0.7",
+        "version_normalized": "8.0.7.0",
+        "time": "2026-03-06T14:06:22+00:00"
+      },
+      {
+        "version": "v8.0.6",
+        "version_normalized": "8.0.6.0",
+        "time": "2026-02-25T16:59:43+00:00"
+      },
+      {
+        "version": "v8.0.4",
+        "version_normalized": "8.0.4.0",
+        "time": "2026-01-13T13:06:50+00:00"
+      },
+      {
+        "version": "v8.0.3",
+        "version_normalized": "8.0.3.0",
+        "time": "2025-12-23T14:52:06+00:00"
+      },
+      {
+        "version": "v8.0.1",
+        "version_normalized": "8.0.1.0",
+        "time": "2025-12-05T15:25:33+00:00"
+      },
+      {
+        "version": "v8.0.0",
+        "version_normalized": "8.0.0.0",
+        "time": "2025-11-21T13:19:49+00:00"
+      },
+      {
+        "version": "v8.0.0-RC3",
+        "version_normalized": "8.0.0.0-RC3"
+      },
+      {
+        "version": "v8.0.0-RC2",
+        "version_normalized": "8.0.0.0-RC2",
+        "time": "2025-11-14T10:04:00+00:00"
+      }
+    ]
+  }
+}

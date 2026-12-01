@@ -1,0 +1,81 @@
+{
+  "path": "/project/package.json",
+  "dependencies": [
+    {
+      "name": "react",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "tag",
+      "ecosystem": "npm",
+      "package": "react",
+      "requirement": "latest",
+      "nameRange": "26..33",
+      "nameText": "\"react\"",
+      "specRange": "35..43",
+      "specText": "\"latest\"",
+      "requirementRange": "36..42",
+      "requirementText": "latest"
+    },
+    {
+      "name": "next-app",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "tag",
+      "ecosystem": "npm",
+      "package": "next-app",
+      "requirement": "next",
+      "nameRange": "49..59",
+      "nameText": "\"next-app\"",
+      "specRange": "61..67",
+      "specText": "\"next\"",
+      "requirementRange": "62..66",
+      "requirementText": "next"
+    },
+    {
+      "name": "canary-pkg",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "tag",
+      "ecosystem": "npm",
+      "package": "canary-pkg",
+      "requirement": "canary",
+      "nameRange": "73..85",
+      "nameText": "\"canary-pkg\"",
+      "specRange": "87..95",
+      "specText": "\"canary\"",
+      "requirementRange": "88..94",
+      "requirementText": "canary"
+    },
+    {
+      "name": "release-line",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "tag",
+      "ecosystem": "npm",
+      "package": "release-line",
+      "requirement": "release-1.x",
+      "nameRange": "101..115",
+      "nameText": "\"release-line\"",
+      "specRange": "117..130",
+      "specText": "\"release-1.x\"",
+      "requirementRange": "118..129",
+      "requirementText": "release-1.x"
+    },
+    {
+      "name": "word-starting-with-x",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "tag",
+      "ecosystem": "npm",
+      "package": "word-starting-with-x",
+      "requirement": "xperimental",
+      "nameRange": "136..158",
+      "nameText": "\"word-starting-with-x\"",
+      "specRange": "160..173",
+      "specText": "\"xperimental\"",
+      "requirementRange": "161..172",
+      "requirementText": "xperimental"
+    }
+  ]
+}
+

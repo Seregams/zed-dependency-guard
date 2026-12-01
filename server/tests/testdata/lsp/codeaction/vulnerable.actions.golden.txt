@@ -1,0 +1,18 @@
+### Update react to 18.3.1 (nearest unaffected)
+{
+  "dependencies": {
+    "react": "^18.3.1"
+  }
+}
+### Update react to 19.0.0 (latest stable)
+{
+  "dependencies": {
+    "react": "^19.0.0"
+  }
+}
+### Open advisory GHSA-dddd-eeee-ffff (critical)
+command dependency-guard.openAdvisory https://osv.dev/vulnerability/GHSA-dddd-eeee-ffff
+
+### Open advisory GHSA-aaaa-bbbb-cccc (high)
+command dependency-guard.openAdvisory https://osv.dev/vulnerability/GHSA-aaaa-bbbb-cccc
+

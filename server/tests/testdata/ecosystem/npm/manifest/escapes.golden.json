@@ -1,0 +1,66 @@
+{
+  "path": "/project/package.json",
+  "dependencies": [
+    {
+      "name": "escaped",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "escaped",
+      "requirement": "^18.2.0",
+      "nameRange": "26..35",
+      "nameText": "\"escaped\"",
+      "specRange": "37..51",
+      "specText": "\"\\u005e18.2.0\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "escaped-alias",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "react",
+      "requirement": "^18.2.0",
+      "nameRange": "57..72",
+      "nameText": "\"escaped-alias\"",
+      "specRange": "74..98",
+      "specText": "\"npm:react@^18\\u002e2.0\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "spaced",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "spaced",
+      "requirement": " ^1.0.0 ",
+      "nameRange": "104..112",
+      "nameText": "\"spaced\"",
+      "specRange": "114..124",
+      "specText": "\" ^1.0.0 \"",
+      "requirementRange": "115..123",
+      "requirementText": " ^1.0.0 "
+    },
+    {
+      "name": "plain",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "plain",
+      "requirement": "~2.1.0",
+      "nameRange": "130..137",
+      "nameText": "\"plain\"",
+      "specRange": "139..147",
+      "specText": "\"~2.1.0\"",
+      "requirementRange": "140..146",
+      "requirementText": "~2.1.0"
+    }
+  ]
+}
+

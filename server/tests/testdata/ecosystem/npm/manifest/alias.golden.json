@@ -1,0 +1,81 @@
+{
+  "path": "/project/package.json",
+  "dependencies": [
+    {
+      "name": "lodash-v4",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "lodash",
+      "requirement": "^4.17.21",
+      "nameRange": "26..37",
+      "nameText": "\"lodash-v4\"",
+      "specRange": "39..60",
+      "specText": "\"npm:lodash@^4.17.21\"",
+      "requirementRange": "51..59",
+      "requirementText": "^4.17.21"
+    },
+    {
+      "name": "node-types",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "tag",
+      "ecosystem": "npm",
+      "package": "@types/node",
+      "requirement": "latest",
+      "nameRange": "66..78",
+      "nameText": "\"node-types\"",
+      "specRange": "80..104",
+      "specText": "\"npm:@types/node@latest\"",
+      "requirementRange": "97..103",
+      "requirementText": "latest"
+    },
+    {
+      "name": "bare",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "left-pad",
+      "requirement": "",
+      "nameRange": "110..116",
+      "nameText": "\"bare\"",
+      "specRange": "118..132",
+      "specText": "\"npm:left-pad\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "scoped-bare",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "@babel/core",
+      "requirement": "",
+      "nameRange": "138..151",
+      "nameText": "\"scoped-bare\"",
+      "specRange": "153..170",
+      "specText": "\"npm:@babel/core\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "empty-target",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "unsupported",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "",
+      "nameRange": "176..190",
+      "nameText": "\"empty-target\"",
+      "specRange": "192..198",
+      "specText": "\"npm:\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    }
+  ]
+}
+

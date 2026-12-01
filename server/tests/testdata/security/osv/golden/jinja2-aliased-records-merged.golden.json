@@ -1,0 +1,163 @@
+{
+  "pypi/jinja2@2.4": {
+    "vulnerabilities": [
+      {
+        "ID": "GHSA-462w-v97r-4m45",
+        "Aliases": [
+          "CVE-2019-10906",
+          "PYSEC-2019-217"
+        ],
+        "Summary": "Jinja2 sandbox escape via string formatting",
+        "Severity": "high",
+        "AffectedRanges": [
+          {
+            "Events": [
+              {
+                "Kind": "introduced",
+                "Version": ""
+              },
+              {
+                "Kind": "fixed",
+                "Version": "2.10.1"
+              }
+            ]
+          }
+        ],
+        "AffectedVersions": [
+          "2.0",
+          "2.0rc1",
+          "2.1",
+          "2.1.1",
+          "2.10",
+          "2.2",
+          "2.2.1",
+          "2.3",
+          "2.3.1",
+          "2.4",
+          "2.4.1",
+          "2.5",
+          "2.5.1",
+          "2.5.2",
+          "2.5.3",
+          "2.5.4",
+          "2.5.5",
+          "2.6",
+          "2.7",
+          "2.7.1",
+          "2.7.2",
+          "2.7.3",
+          "2.8",
+          "2.8.1",
+          "2.9",
+          "2.9.1",
+          "2.9.2",
+          "2.9.3",
+          "2.9.4",
+          "2.9.5",
+          "2.9.6"
+        ],
+        "References": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2019-10906",
+          "https://usn.ubuntu.com/4011-2",
+          "https://usn.ubuntu.com/4011-1",
+          "https://palletsprojects.com/blog/jinja-2-10-1-released",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/TS7IVZAJBWOHNRDMFJDIZVFCMRP6YIUQ",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QCDYIS254EJMBNWOG4S5QY6AOTOR4TZU",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/DSW3QZMFVVR7YE3UT4YRQA272TYAL5AF",
+          "https://lists.apache.org/thread.html/f0c4a03418bcfe70c539c5dbaf99c04c98da13bfa1d3266f08564316@%3Ccommits.airflow.apache.org%3E",
+          "https://lists.apache.org/thread.html/b2380d147b508bbcb90d2cad443c159e63e12555966ab4f320ee22da@%3Ccommits.airflow.apache.org%3E",
+          "https://lists.apache.org/thread.html/7f39f01392d320dfb48e4901db68daeece62fd60ef20955966739993@%3Ccommits.airflow.apache.org%3E",
+          "https://lists.apache.org/thread.html/57673a78c4d5c870d3f21465c7e2946b9f8285c7c57e54c2ae552f02@%3Ccommits.airflow.apache.org%3E",
+          "https://lists.apache.org/thread.html/46c055e173b52d599c648a98199972dbd6a89d2b4c4647b0500f2284@%3Cdevnull.infra.apache.org%3E",
+          "https://lists.apache.org/thread.html/320441dccbd9a545320f5f07306d711d4bbd31ba43dc9eebcfc602df@%3Cdevnull.infra.apache.org%3E",
+          "https://lists.apache.org/thread.html/2b52b9c8b9d6366a4f1b407a8bde6af28d9fc73fdb3b37695fd0d9ac@%3Cdevnull.infra.apache.org%3E",
+          "https://lists.apache.org/thread.html/09fc842ff444cd43d9d4c510756fec625ef8eb1175f14fd21de2605f@%3Cdevnull.infra.apache.org%3E",
+          "https://github.com/pypa/advisory-database/tree/main/vulns/jinja2/PYSEC-2019-217.yaml",
+          "https://github.com/pallets/jinja",
+          "https://github.com/advisories/GHSA-462w-v97r-4m45",
+          "https://access.redhat.com/errata/RHSA-2019:1329",
+          "https://access.redhat.com/errata/RHSA-2019:1237",
+          "https://access.redhat.com/errata/RHSA-2019:1152",
+          "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00030.html",
+          "http://lists.opensuse.org/opensuse-security-announce/2019-06/msg00064.html",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QCDYIS254EJMBNWOG4S5QY6AOTOR4TZU/",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/DSW3QZMFVVR7YE3UT4YRQA272TYAL5AF/",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/TS7IVZAJBWOHNRDMFJDIZVFCMRP6YIUQ/",
+          "https://usn.ubuntu.com/4011-1/",
+          "https://usn.ubuntu.com/4011-2/"
+        ],
+        "Page": "https://osv.dev/vulnerability/GHSA-462w-v97r-4m45"
+      },
+      {
+        "ID": "GHSA-8r7q-cvjq-x353",
+        "Aliases": [
+          "CVE-2014-1402",
+          "PYSEC-2014-8"
+        ],
+        "Summary": "Incorrect Privilege Assignment in Jinja2",
+        "Severity": "high",
+        "AffectedRanges": [
+          {
+            "Events": [
+              {
+                "Kind": "introduced",
+                "Version": ""
+              },
+              {
+                "Kind": "fixed",
+                "Version": "2.7.2"
+              }
+            ]
+          }
+        ],
+        "AffectedVersions": [
+          "2.0",
+          "2.0rc1",
+          "2.1",
+          "2.1.1",
+          "2.2",
+          "2.2.1",
+          "2.3",
+          "2.3.1",
+          "2.4",
+          "2.4.1",
+          "2.5",
+          "2.5.1",
+          "2.5.2",
+          "2.5.3",
+          "2.5.4",
+          "2.5.5",
+          "2.6",
+          "2.7",
+          "2.7.1"
+        ],
+        "References": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2014-1402",
+          "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=734747",
+          "https://bugzilla.redhat.com/show_bug.cgi?id=1051421",
+          "https://github.com/advisories/GHSA-8r7q-cvjq-x353",
+          "https://github.com/pypa/advisory-database/tree/main/vulns/jinja2/PYSEC-2014-8.yaml",
+          "https://oss.oracle.com/pipermail/el-errata/2014-June/004192.html",
+          "https://web.archive.org/web/20150523060528/http://www.mandriva.com/en/support/security/advisories/advisory/MDVSA-2014:096/?name=MDVSA-2014:096",
+          "http://advisories.mageia.org/MGASA-2014-0028.html",
+          "http://jinja.pocoo.org/docs/changelog",
+          "http://openwall.com/lists/oss-security/2014/01/10/2",
+          "http://openwall.com/lists/oss-security/2014/01/10/3",
+          "http://rhn.redhat.com/errata/RHSA-2014-0747.html",
+          "http://rhn.redhat.com/errata/RHSA-2014-0748.html",
+          "http://www.gentoo.org/security/en/glsa/glsa-201408-13.xml",
+          "http://jinja.pocoo.org/docs/changelog/",
+          "http://www.mandriva.com/security/advisories?name=MDVSA-2014:096",
+          "http://secunia.com/advisories/59017",
+          "http://secunia.com/advisories/58918",
+          "http://secunia.com/advisories/60770",
+          "http://secunia.com/advisories/60738",
+          "http://secunia.com/advisories/56287",
+          "http://secunia.com/advisories/58783"
+        ],
+        "Page": "https://osv.dev/vulnerability/GHSA-8r7q-cvjq-x353"
+      }
+    ]
+  }
+}
+

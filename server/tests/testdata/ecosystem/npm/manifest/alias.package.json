@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "lodash-v4": "npm:lodash@^4.17.21",
+    "node-types": "npm:@types/node@latest",
+    "bare": "npm:left-pad",
+    "scoped-bare": "npm:@babel/core",
+    "empty-target": "npm:"
+  }
+}

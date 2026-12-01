@@ -1,0 +1,107 @@
+{
+  "npm/minimist@1.2.0": {
+    "vulnerabilities": [
+      {
+        "ID": "GHSA-vh95-rmgr-6w4m",
+        "Aliases": [
+          "CVE-2020-7598"
+        ],
+        "Summary": "Prototype Pollution in minimist",
+        "Severity": "medium",
+        "AffectedRanges": [
+          {
+            "Events": [
+              {
+                "Kind": "introduced",
+                "Version": ""
+              },
+              {
+                "Kind": "fixed",
+                "Version": "0.2.1"
+              }
+            ]
+          },
+          {
+            "Events": [
+              {
+                "Kind": "introduced",
+                "Version": "1.0.0"
+              },
+              {
+                "Kind": "fixed",
+                "Version": "1.2.3"
+              }
+            ]
+          }
+        ],
+        "AffectedVersions": [],
+        "References": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2020-7598",
+          "https://github.com/minimistjs/minimist/commit/10bd4cdf49d9686d48214be9d579a9cdfda37c68",
+          "https://github.com/minimistjs/minimist/commit/38a4d1caead72ef99e824bb420a2528eec03d9ab",
+          "https://github.com/minimistjs/minimist/commit/4cf1354839cb972e38496d35e12f806eea92c11f#diff-a1e0ee62c91705696ddb71aa30ad4f95",
+          "https://github.com/minimistjs/minimist/commit/63e7ed05aa4b1889ec2f3b196426db4500cbda94",
+          "https://github.com/substack/minimist",
+          "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764",
+          "https://www.npmjs.com/advisories/1179",
+          "http://lists.opensuse.org/opensuse-security-announce/2020-06/msg00024.html"
+        ],
+        "Page": "https://osv.dev/vulnerability/GHSA-vh95-rmgr-6w4m"
+      },
+      {
+        "ID": "GHSA-xvch-5gv4-984h",
+        "Aliases": [
+          "CVE-2021-44906"
+        ],
+        "Summary": "Prototype Pollution in minimist",
+        "Severity": "critical",
+        "AffectedRanges": [
+          {
+            "Events": [
+              {
+                "Kind": "introduced",
+                "Version": "1.0.0"
+              },
+              {
+                "Kind": "fixed",
+                "Version": "1.2.6"
+              }
+            ]
+          },
+          {
+            "Events": [
+              {
+                "Kind": "introduced",
+                "Version": ""
+              },
+              {
+                "Kind": "fixed",
+                "Version": "0.2.4"
+              }
+            ]
+          }
+        ],
+        "AffectedVersions": [],
+        "References": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2021-44906",
+          "https://github.com/minimistjs/minimist/issues/11",
+          "https://github.com/substack/minimist/issues/164",
+          "https://github.com/minimistjs/minimist/pull/24",
+          "https://github.com/minimistjs/minimist/commit/34e20b8461118608703d6485326abbb8e35e1703",
+          "https://github.com/minimistjs/minimist/commit/bc8ecee43875261f4f17eb20b1243d3ed15e70eb",
+          "https://github.com/minimistjs/minimist/commit/c2b981977fa834b223b408cfb860f933c9811e4d",
+          "https://github.com/minimistjs/minimist/commit/ef9153fc52b6cea0744b2239921c5dcae4697f11",
+          "https://github.com/Marynk/JavaScript-vulnerability-detection/blob/main/minimist%20PoC.zip",
+          "https://github.com/minimistjs/minimist/commits/v0.2.4",
+          "https://github.com/substack/minimist",
+          "https://github.com/substack/minimist/blob/master/index.js#L69",
+          "https://security.netapp.com/advisory/ntap-20240621-0006",
+          "https://snyk.io/vuln/SNYK-JS-MINIMIST-559764",
+          "https://stackoverflow.com/questions/8588563/adding-custom-properties-to-a-function/20278068#20278068"
+        ],
+        "Page": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h"
+      }
+    ]
+  }
+}
+

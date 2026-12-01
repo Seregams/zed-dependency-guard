@@ -1,0 +1,80 @@
+{
+  "all": [
+    {
+      "ecosystem": "Packagist",
+      "name": "guzzlehttp/psr7",
+      "version": "1.8.0"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "hamcrest/hamcrest-php",
+      "version": "v3.0.0"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "mockery/mockery",
+      "version": "1.6.15"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "monolog/monolog",
+      "version": "3.12.1"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "psr/http-message",
+      "version": "1.1"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "psr/log",
+      "version": "3.0.2"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "ralouphie/getallheaders",
+      "version": "3.0.3"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "symfony/console",
+      "version": "v6.4.1"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "symfony/deprecation-contracts",
+      "version": "v3.8.1"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "symfony/polyfill-ctype",
+      "version": "v1.37.0"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "symfony/polyfill-intl-grapheme",
+      "version": "v1.43.3"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "symfony/polyfill-intl-normalizer",
+      "version": "v1.43.0"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "symfony/polyfill-mbstring",
+      "version": "v1.43.3"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "symfony/service-contracts",
+      "version": "v3.8.1"
+    },
+    {
+      "ecosystem": "Packagist",
+      "name": "symfony/string",
+      "version": "v7.4.22"
+    }
+  ],
+  "topLevel": []
+}

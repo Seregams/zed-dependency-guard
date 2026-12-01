@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "catalog-dep": "catalog:",
+    "named-catalog": "catalog:react18",
+    "jsr-dep": "jsr:@std/path@^1.0.0",
+    "patched": "patch:left-pad@1.3.0#./patches/left-pad.patch"
+  }
+}

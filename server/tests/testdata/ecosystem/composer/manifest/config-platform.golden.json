@@ -1,0 +1,40 @@
+{
+  "path": "/project/composer.json",
+  "dependencies": [
+    {
+      "name": "PHP",
+      "section": "require",
+      "scope": "prod",
+      "kind": "platform",
+      "ecosystem": "Packagist",
+      "package": "php",
+      "requirement": "^8.2",
+      "nameRange": "21..26",
+      "nameText": "\"PHP\"",
+      "specRange": "28..34",
+      "specText": "\"^8.2\"",
+      "requirementRange": "29..33",
+      "requirementText": "^8.2"
+    },
+    {
+      "name": "laravel/framework",
+      "section": "require",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "laravel/framework",
+      "requirement": "^12.0",
+      "nameRange": "40..59",
+      "nameText": "\"laravel/framework\"",
+      "specRange": "61..68",
+      "specText": "\"^12.0\"",
+      "requirementRange": "62..67",
+      "requirementText": "^12.0"
+    }
+  ],
+  "platformVersions": {
+    "ext-intl": "2.0.0",
+    "php": "8.2.35"
+  }
+}
+

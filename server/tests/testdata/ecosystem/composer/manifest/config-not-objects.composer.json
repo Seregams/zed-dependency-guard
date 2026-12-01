@@ -1,0 +1,8 @@
+{
+  "require": {
+    "php": "^8.2"
+  },
+  "config": {
+    "platform": "8.2.35"
+  }
+}

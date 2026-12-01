@@ -1,0 +1,66 @@
+{
+  "path": "/project/package.json",
+  "dependencies": [
+    {
+      "name": "catalog-dep",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "unsupported",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "",
+      "nameRange": "26..39",
+      "nameText": "\"catalog-dep\"",
+      "specRange": "41..51",
+      "specText": "\"catalog:\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "named-catalog",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "unsupported",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "",
+      "nameRange": "57..72",
+      "nameText": "\"named-catalog\"",
+      "specRange": "74..91",
+      "specText": "\"catalog:react18\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "jsr-dep",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "unsupported",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "",
+      "nameRange": "97..106",
+      "nameText": "\"jsr-dep\"",
+      "specRange": "108..130",
+      "specText": "\"jsr:@std/path@^1.0.0\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    },
+    {
+      "name": "patched",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "unsupported",
+      "ecosystem": "",
+      "package": "",
+      "requirement": "",
+      "nameRange": "136..145",
+      "nameText": "\"patched\"",
+      "specRange": "147..194",
+      "specText": "\"patch:left-pad@1.3.0#./patches/left-pad.patch\"",
+      "requirementRange": "0..0",
+      "requirementText": ""
+    }
+  ]
+}
+

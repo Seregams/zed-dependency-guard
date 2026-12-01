@@ -1,0 +1,19 @@
+{
+  "require": {
+    "php": ">=8.1",
+    "PHP-ZTS": "*",
+    "php-64bit": "*",
+    "php-ipv6": "*",
+    "hhvm": "^4.0",
+    "ext-json": "*",
+    "ext-pdo_mysql": "*",
+    "Ext-Mbstring": "*",
+    "lib-icu-uc": ">=60",
+    "composer": "^2.0",
+    "composer-plugin-api": "^2.0",
+    "composer-runtime-api": "^2.2"
+  },
+  "require-dev": {
+    "php-debug": "*"
+  }
+}

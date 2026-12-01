@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "ssh": "git+ssh://git@github.com/user/repo.git#v1.0.0",
+    "git-protocol": "git://github.com/user/repo.git",
+    "git-https": "git+https://gitlab.com/user/repo.git",
+    "github-prefix": "github:user/repo",
+    "gitlab-prefix": "gitlab:user/repo#main",
+    "shorthand": "user/repo",
+    "shorthand-semver": "user/repo#semver:^1.0.0",
+    "github-https": "https://github.com/user/repo",
+    "self-hosted": "https://git.example.com/team/repo.git"
+  }
+}

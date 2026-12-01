@@ -1,0 +1,60 @@
+### Update react to 18.3.1 (latest in current major)
+{
+  "dependencies": {
+    "react": "~18.3.1",
+    "lodash": "3.10.1",
+    "vue": "~3.4.0"
+  },
+  "devDependencies": {
+    "react": "^18.3.1"
+  }
+}
+
+### Update react to 19.0.0 (latest stable)
+{
+  "dependencies": {
+    "react": "~19.0.0",
+    "lodash": "3.10.1",
+    "vue": "~3.4.0"
+  },
+  "devDependencies": {
+    "react": "^18.3.1"
+  }
+}
+
+### Update lodash to 4.17.21 (latest stable)
+{
+  "dependencies": {
+    "react": "~18.2.0",
+    "lodash": "4.17.21",
+    "vue": "~3.4.0"
+  },
+  "devDependencies": {
+    "react": "^18.3.1"
+  }
+}
+
+### Update vue to 3.5.13 (latest stable)
+{
+  "dependencies": {
+    "react": "~18.2.0",
+    "lodash": "3.10.1",
+    "vue": "~3.5.13"
+  },
+  "devDependencies": {
+    "react": "^18.3.1"
+  }
+}
+
+### Update react to 19.0.0 (latest stable)
+{
+  "dependencies": {
+    "react": "~18.2.0",
+    "lodash": "3.10.1",
+    "vue": "~3.4.0"
+  },
+  "devDependencies": {
+    "react": "^19.0.0"
+  }
+}
+

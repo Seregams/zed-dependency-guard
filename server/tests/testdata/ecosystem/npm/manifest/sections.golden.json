@@ -1,0 +1,96 @@
+{
+  "path": "/project/package.json",
+  "dependencies": [
+    {
+      "name": "react",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "react",
+      "requirement": "^18.2.0",
+      "nameRange": "94..101",
+      "nameText": "\"react\"",
+      "specRange": "103..112",
+      "specText": "\"^18.2.0\"",
+      "requirementRange": "104..111",
+      "requirementText": "^18.2.0"
+    },
+    {
+      "name": "@scope/pkg",
+      "section": "dependencies",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "@scope/pkg",
+      "requirement": "^1.0.0",
+      "nameRange": "114..126",
+      "nameText": "\"@scope/pkg\"",
+      "specRange": "128..136",
+      "specText": "\"^1.0.0\"",
+      "requirementRange": "129..135",
+      "requirementText": "^1.0.0"
+    },
+    {
+      "name": "typescript",
+      "section": "devDependencies",
+      "scope": "dev",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "typescript",
+      "requirement": "~5.4.0",
+      "nameRange": "163..175",
+      "nameText": "\"typescript\"",
+      "specRange": "177..185",
+      "specText": "\"~5.4.0\"",
+      "requirementRange": "178..184",
+      "requirementText": "~5.4.0"
+    },
+    {
+      "name": "react",
+      "section": "devDependencies",
+      "scope": "dev",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "react",
+      "requirement": "^18.3.0",
+      "nameRange": "187..194",
+      "nameText": "\"react\"",
+      "specRange": "196..205",
+      "specText": "\"^18.3.0\"",
+      "requirementRange": "197..204",
+      "requirementText": "^18.3.0"
+    },
+    {
+      "name": "react-dom",
+      "section": "peerDependencies",
+      "scope": "peer",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "react-dom",
+      "requirement": ">=18",
+      "nameRange": "233..244",
+      "nameText": "\"react-dom\"",
+      "specRange": "246..252",
+      "specText": "\">=18\"",
+      "requirementRange": "247..251",
+      "requirementText": ">=18"
+    },
+    {
+      "name": "fsevents",
+      "section": "optionalDependencies",
+      "scope": "optional",
+      "kind": "constraint",
+      "ecosystem": "npm",
+      "package": "fsevents",
+      "requirement": "^2.3.3",
+      "nameRange": "284..294",
+      "nameText": "\"fsevents\"",
+      "specRange": "296..304",
+      "specText": "\"^2.3.3\"",
+      "requirementRange": "297..303",
+      "requirementText": "^2.3.3"
+    }
+  ]
+}
+

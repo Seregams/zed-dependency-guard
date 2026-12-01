@@ -1,0 +1,5 @@
+{
+  "name": "acme/empty",
+  "require": {},
+  "require-dev": {}
+}

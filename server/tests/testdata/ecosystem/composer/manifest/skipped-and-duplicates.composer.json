@@ -1,0 +1,21 @@
+{
+  "require": {
+    "a/ignored": "^1.0"
+  },
+  "require-dev": [],
+  "require": {
+    "a/number": 1,
+    "a/null": null,
+    "a/object": { "version": "^1.0" },
+    "a/array": ["^1.0"],
+    "a/dup": "^1.0",
+    "a/dup": "^2.0",
+    "a/case": "^1.0",
+    "A/Case": "^2.0",
+    "php": ">=7.4",
+    "PHP": ">=8.1",
+    "a/last-not-string": "^1.0",
+    "a/last-not-string": 2,
+    "a/kept": "^3.0"
+  }
+}

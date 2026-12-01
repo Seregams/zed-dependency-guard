@@ -1,0 +1,51 @@
+{
+  "path": "/project/composer.json",
+  "dependencies": [
+    {
+      "name": "symfony/console",
+      "section": "require",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "symfony/console",
+      "requirement": "^6.4",
+      "nameRange": "43..60",
+      "nameText": "\"symfony/console\"",
+      "specRange": "62..68",
+      "specText": "\"^6.4\"",
+      "requirementRange": "63..67",
+      "requirementText": "^6.4"
+    },
+    {
+      "name": "guzzlehttp/guzzle",
+      "section": "require",
+      "scope": "prod",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "guzzlehttp/guzzle",
+      "requirement": "~7.8.0",
+      "nameRange": "74..93",
+      "nameText": "\"guzzlehttp/guzzle\"",
+      "specRange": "95..103",
+      "specText": "\"~7.8.0\"",
+      "requirementRange": "96..102",
+      "requirementText": "~7.8.0"
+    },
+    {
+      "name": "phpunit/phpunit",
+      "section": "require-dev",
+      "scope": "dev",
+      "kind": "constraint",
+      "ecosystem": "Packagist",
+      "package": "phpunit/phpunit",
+      "requirement": "^10.5",
+      "nameRange": "132..149",
+      "nameText": "\"phpunit/phpunit\"",
+      "specRange": "151..158",
+      "specText": "\"^10.5\"",
+      "requirementRange": "152..157",
+      "requirementText": "^10.5"
+    }
+  ]
+}
+

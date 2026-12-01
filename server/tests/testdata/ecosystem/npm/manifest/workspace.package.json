@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@app/ui": "workspace:*",
+    "@app/core": "workspace:^1.0.0",
+    "@app/utils": "workspace:../utils"
+  }
+}

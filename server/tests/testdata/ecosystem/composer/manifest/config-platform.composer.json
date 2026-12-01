@@ -1,0 +1,14 @@
+{
+  "require": {
+    "PHP": "^8.2",
+    "laravel/framework": "^12.0"
+  },
+  "config": {
+    "platform": {
+      "PHP": "8.2.35",
+      "ext-intl": "2.0.0",
+      "ext-redis": false,
+      "lib-icu": ["74.1"]
+    }
+  }
+}

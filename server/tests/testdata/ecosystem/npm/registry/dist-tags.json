@@ -1,0 +1,40 @@
+{
+  "name": "example",
+  "dist-tags": {
+    "latest": "2.1.0",
+    "next": "3.0.0-rc.1",
+    "legacy": "1.9.9"
+  },
+  "versions": {
+    "1.9.9": {
+      "name": "example",
+      "version": "1.9.9",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/example/-/example-1.9.9.tgz"
+      }
+    },
+    "2.0.0": {
+      "name": "example",
+      "version": "2.0.0",
+      "deprecated": "Broken build, use 2.0.1 or later",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/example/-/example-2.0.0.tgz"
+      }
+    },
+    "2.1.0": {
+      "name": "example",
+      "version": "2.1.0",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/example/-/example-2.1.0.tgz"
+      }
+    },
+    "3.0.0-rc.1": {
+      "name": "example",
+      "version": "3.0.0-rc.1",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/example/-/example-3.0.0-rc.1.tgz"
+      }
+    }
+  },
+  "modified": "2026-10-20T10:00:00.000Z"
+}

@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "vue": "~3.4.0",
+    "lodash": ">= 3.10.0"
+  },
+  "devDependencies": {
+    "react": "18.2.0",
+    "lodash-v3": "npm:lodash@^3.0.0",
+    "is-odd": "^1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": "v3.4.0"
+  }
+}

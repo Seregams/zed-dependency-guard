@@ -1,0 +1,7 @@
+{
+  "name": "app",
+  "dependencies": {
+    "react": "^18.2.0"
+    "vue": "^3.0.0"
+  }
+}

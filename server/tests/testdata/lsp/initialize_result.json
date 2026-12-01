@@ -1,0 +1,27 @@
+{
+  "capabilities": {
+    "positionEncoding": "utf-16",
+    "textDocumentSync": {
+      "openClose": true,
+      "change": 1
+    },
+    "hoverProvider": {},
+    "codeActionProvider": {
+      "codeActionKinds": [
+        "quickfix"
+      ]
+    },
+    "executeCommandProvider": {
+      "commands": [
+        "dependency-guard.openAdvisory"
+      ]
+    },
+    "inlayHintProvider": {
+      "documentSelector": null
+    }
+  },
+  "serverInfo": {
+    "name": "dependency-guard",
+    "version": "test"
+  }
+}

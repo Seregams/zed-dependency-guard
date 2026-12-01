@@ -1,0 +1,15 @@
+[
+  {
+    "ghsa_id": "GHSA-hhhh-hhhh-hhhh",
+    "cve_id": null,
+    "html_url": "https://github.com/php/php-src/security/advisories/GHSA-hhhh-hhhh-hhhh",
+    "summary": "A range no rule reads",
+    "severity": "high",
+    "state": "published",
+    "withdrawn_at": null,
+    "identifiers": [],
+    "vulnerabilities": [
+      {"package": {"ecosystem": "php", "name": "core"}, "vulnerable_version_range": ">= 8.1.0 < 8.1.9", "patched_versions": "8.1.9"}
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "8.5.13": {"announcement": true, "tags": ["security"], "date": "19 Nov 2026", "source": []},
+  "8.5.2": {"announcement": true, "tags": [], "date": "9 Jan 2026", "source": []},
+  "8.4.28": {"announcement": true, "tags": ["security"], "date": "19 Nov 2026", "source": []},
+  "8.5.12": {"announcement": true, "tags": ["security"], "date": "sometime in October", "source": []}
+}

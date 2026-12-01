@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "react": "<19.0.0",
+    "vue": "3.x",
+    "lodash": "^3.0.0 || ^4.0.0",
+    "is-odd": ">=1 <4",
+    "gone": "1.0.0 - 1.5.0",
+    "left-pad": "^1.0.0",
+    "typescript": "latest",
+    "local": "file:../local"
+  },
+  "devDependencies": {
+    "react": "\u005e18.2.0",
+    "vue": "^3.5.13"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "react": "latest",
+    "next-app": "next",
+    "canary-pkg": "canary",
+    "release-line": "release-1.x",
+    "word-starting-with-x": "xperimental"
+  }
+}

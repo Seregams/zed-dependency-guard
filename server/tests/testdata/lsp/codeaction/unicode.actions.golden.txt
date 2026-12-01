@@ -1,0 +1,15 @@
+### Update 😀ё to 18.3.1 (latest compatible)
+{
+  "dependencies": { "😀ё": "npm:react@^18.3.1", "vue": "~3.4.0" }
+}
+
+### Update 😀ё to 19.0.0 (latest stable)
+{
+  "dependencies": { "😀ё": "npm:react@^19.0.0", "vue": "~3.4.0" }
+}
+
+### Update vue to 3.5.13 (latest stable)
+{
+  "dependencies": { "😀ё": "npm:react@^18.2.0", "vue": "~3.5.13" }
+}
+

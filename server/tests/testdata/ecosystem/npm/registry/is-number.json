@@ -1,0 +1,66 @@
+{
+  "name": "is-number",
+  "dist-tags": {
+    "latest": "7.0.0"
+  },
+  "versions": {
+    "0.1.0": {
+      "name": "is-number",
+      "version": "0.1.0",
+      "devDependencies": {
+        "verb-tag-jscomments": ">= 0.2.0",
+        "verb": ">= 0.2.6",
+        "mocha": "*"
+      },
+      "dist": {
+        "shasum": "4407a37aec259352affb5548886744ba4903f8bd",
+        "tarball": "https://registry.npmjs.org/is-number/-/is-number-0.1.0.tgz",
+        "integrity": "sha512-WWl3iAruYOePW5iMf0IMcPiTsOTOu/FFsPyfx/ywixw7VmN6dI3/8/rgo4pdN6kVVjC5ByZ0Zk8xHLGEUSCdYA=="
+      },
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "6.0.0": {
+      "name": "is-number",
+      "version": "6.0.0",
+      "devDependencies": {
+        "benchmarked": "^2.0.0",
+        "chalk": "^2.1.0",
+        "gulp-format-md": "^1.0.0",
+        "mocha": "^3.0.1"
+      },
+      "dist": {
+        "integrity": "sha512-Wu1VHeILBK8KAWJUAiSZQX94GmOE45Rg6/538fKwiloUu21KncEkYGPqob2oSZ5mUT73vLGrHQjKw3KMPwfDzg==",
+        "shasum": "e6d15ad31fc262887cccf217ae5f9316f81b1995",
+        "tarball": "https://registry.npmjs.org/is-number/-/is-number-6.0.0.tgz",
+        "fileCount": 4,
+        "unpackedSize": 8960
+      },
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "7.0.0": {
+      "name": "is-number",
+      "version": "7.0.0",
+      "devDependencies": {
+        "ansi": "^0.3.1",
+        "benchmark": "^2.1.4",
+        "gulp-format-md": "^1.0.0",
+        "mocha": "^3.5.3"
+      },
+      "dist": {
+        "integrity": "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==",
+        "shasum": "7535345b896734d5f80c4d06c50955527a14f12b",
+        "tarball": "https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz",
+        "fileCount": 4,
+        "unpackedSize": 9615
+      },
+      "engines": {
+        "node": ">=0.12.0"
+      }
+    }
+  },
+  "modified": "2023-05-26T16:12:33.057Z"
+}
