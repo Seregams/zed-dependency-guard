@@ -1,5 +1,7 @@
 mod constants;
-mod types;
+pub mod release;
+mod server;
+pub mod types;
 
 use zed_extension_api::{self as zed, LanguageServerId, Result, settings::LspSettings};
 
@@ -8,7 +10,7 @@ use types::DependencyGuardExtension;
 
 impl zed::Extension for DependencyGuardExtension {
     fn new() -> Self {
-        Self
+        Self::default()
     }
 
     fn language_server_command(
@@ -20,11 +22,10 @@ impl zed::Extension for DependencyGuardExtension {
             return Ok(command);
         }
 
-        let path = worktree.which(SERVER_BINARY).ok_or_else(|| {
-            format!(
-                "`{SERVER_BINARY}` not found: add it to PATH or set `lsp.{language_server_id}.binary.path` in Zed settings"
-            )
-        })?;
+        let path = match worktree.which(SERVER_BINARY) {
+            Some(path) => path,
+            None => self.get_or_install_server(language_server_id)?,
+        };
 
         Ok(zed::Command {
             command: path,

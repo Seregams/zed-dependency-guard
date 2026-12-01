@@ -39,7 +39,7 @@ Requirements:
    make install
    ```
 
-   The extension looks for `dependency-guard-lsp` on your `PATH`. If that directory is not on it, give Zed the full path in `settings.json`:
+   The extension runs the server from `lsp.dependency-guard.binary.path`, then from your `PATH`; only when it finds neither does it download the latest release from GitHub. If that directory is not on your `PATH`, give Zed the full path in `settings.json`:
 
    ```json
    {

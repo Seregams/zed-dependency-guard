@@ -1,19 +1,22 @@
 SERVER := server
 BINARY := dependency-guard-lsp
 
-.PHONY: check lint lint-ext test tidy-check release-check fmt build install snapshot
+.PHONY: check lint lint-ext test test-ext tidy-check release-check fmt build install snapshot
 
-check: tidy-check lint lint-ext test release-check
+check: tidy-check lint lint-ext test test-ext release-check
 
 lint:
 	cd $(SERVER) && golangci-lint run ./...
 
 lint-ext:
 	cargo fmt --check
-	cargo clippy --target wasm32-wasip2 -- -D warnings
+	cargo clippy --target wasm32-wasip2 --all-targets -- -D warnings
 
 test:
 	cd $(SERVER) && go test -race -coverpkg=./internal/... ./...
+
+test-ext:
+	cargo test
 
 tidy-check:
 	cd $(SERVER) && go mod tidy -diff
