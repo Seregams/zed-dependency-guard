@@ -2,7 +2,7 @@
 
 Dependency update and vulnerability inspector for [Zed](https://zed.dev): outdated packages and known vulnerabilities shown inline in your manifests, with safe one-click upgrades.
 
-> **Status:** pre-alpha, under active development. Not in the Zed extension gallery yet; to try it, build it from source (see [Development](#development)).
+> **Status:** pre-alpha, under active development. Not in the Zed extension gallery yet; to try it, install it from source (see [Installation](#installation)).
 
 ## Supported ecosystems
 
@@ -15,6 +15,47 @@ Dependency update and vulnerability inspector for [Zed](https://zed.dev): outdat
 | Java | Maven, Gradle | `pom.xml`, `build.gradle`, `build.gradle.kts`, `libs.versions.toml` | 🚧 Planned |
 
 Supported ecosystems get version hints, update quick fixes and vulnerability checks, described below. Planned ones come after v0.1.0.
+
+## Installation
+
+Dependency Guard is not in the Zed extension gallery yet. Once it is, installing it will take one click in `zed: extensions`, and the extension will download the language server itself. Until then, install both from source.
+
+Requirements:
+
+- [Zed](https://zed.dev)
+- [Go](https://go.dev/dl/) 1.27 or later
+- Rust installed with [rustup](https://rustup.rs): Zed builds dev extensions with it and adds the `wasm32-wasip2` target itself
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Seregams/zed-dependency-guard.git
+   cd zed-dependency-guard
+   ```
+
+2. Install the language server. It goes to `$(go env GOPATH)/bin`, `~/go/bin` by default:
+
+   ```bash
+   make install
+   ```
+
+   The extension looks for `dependency-guard-lsp` on your `PATH`. If that directory is not on it, give Zed the full path in `settings.json`:
+
+   ```json
+   {
+     "lsp": {
+       "dependency-guard": {
+         "binary": { "path": "/Users/you/go/bin/dependency-guard-lsp" }
+       }
+     }
+   }
+   ```
+
+3. Install the extension: in Zed, run `zed: install dev extension` from the command palette and pick the cloned directory.
+
+4. Turn on inlay hints (see [Zed settings](#zed-settings)) and open a `package.json` or `composer.json`. Versions appear as hints next to each dependency, and hover over a dependency shows the details.
+
+To update, run `git pull` and `make install`, then click **Rebuild** next to Dependency Guard in `zed: extensions`.
 
 ## How it works
 
@@ -145,8 +186,6 @@ make build     # server/bin/dependency-guard-lsp
 make install   # install the server into $GOPATH/bin for the dev extension
 make snapshot  # release archives for all platforms in dist/, without publishing
 ```
-
-To try it in Zed: run `make install`, make sure `$GOPATH/bin` (`~/go/bin` by default) is on your `PATH`, then run `zed: install dev extension` from the command palette and pick this directory.
 
 ## License
 
